@@ -6,7 +6,7 @@
    Keep /sepa/bic.js and the recibos-verdes block together when rebasing.
    /pt/ URLs are 301s and are not precached.
    A language redirect is never stored under the URL that was requested. */
-var CACHE = "netmend-20261204b";
+var CACHE = "netmend-20261204c";
 var PRECACHE = [
   "/",
   "/index.html",

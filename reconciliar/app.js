@@ -5,8 +5,8 @@
   var lang = htmlLang.indexOf("pt") === 0 ? "pt" : htmlLang.indexOf("es") === 0 ? "es" : htmlLang.indexOf("fr") === 0 ? "fr" : htmlLang.indexOf("de") === 0 ? "de" : "en";
   var STR = {
     pt: {
-      invoices: "Faturas (CSV do e-fatura ou folha semelhante)",
-      lines: "Extrato (CSV com data, descrição e montante)",
+      invoices: "Faturas (CSV, XLS ou XLSX do e-fatura ou folha semelhante)",
+      lines: "Extrato (CSV, XLS ou XLSX com data, descrição e montante)",
       window: "Dias entre a fatura e o movimento",
       windowHelp: "Um movimento conta se cair entre 3 dias antes da fatura e este número de dias depois.",
       sample: "Experimentar com o exemplo",
@@ -21,7 +21,12 @@
       openInv: "Faturas sem movimento",
       openLine: "Movimentos sem fatura",
       strong: "Forte",
+      medium: "Provável",
       likely: "Por valor e data",
+      oneM: "correspondência", manyM: "correspondências",
+      oneI: "fatura por pagar", manyI: "faturas por pagar",
+      oneL: "movimento por justificar", manyL: "movimentos por justificar",
+      oneA: "ambíguo", manyA: "ambíguos",
       summary: "{m} correspondências · {i} faturas por pagar · {l} movimentos por justificar",
       colDate: "Data",
       colName: "Emitente",
@@ -50,8 +55,8 @@
       privacy: "Nada é enviado. Pode desligar a internet depois de a página carregar."
     },
     en: {
-      invoices: "Invoices (e-fatura CSV or a similar sheet)",
-      lines: "Statement (CSV with date, description and amount)",
+      invoices: "Invoices (CSV, XLS or XLSX from e-fatura or a similar sheet)",
+      lines: "Statement (CSV, XLS or XLSX with date, description and amount)",
       window: "Days between the invoice and the bank line",
       windowHelp: "A line counts if it falls between 3 days before the invoice and this many days after.",
       sample: "Try the example",
@@ -66,7 +71,12 @@
       openInv: "Invoices with no bank line",
       openLine: "Bank lines with no invoice",
       strong: "Strong",
+      medium: "Likely",
       likely: "Amount and date",
+      oneM: "match", manyM: "matches",
+      oneI: "invoice still open", manyI: "invoices still open",
+      oneL: "bank line still open", manyL: "bank lines still open",
+      oneA: "ambiguous", manyA: "ambiguous",
       summary: "{m} matches · {i} invoices still open · {l} bank lines still open",
       colDate: "Date",
       colName: "Issuer",
@@ -95,8 +105,8 @@
       privacy: "Nothing is uploaded. You can disconnect after the page has loaded."
     },
     es: {
-      invoices: "Facturas (CSV del e-fatura o una hoja parecida)",
-      lines: "Extracto (CSV con fecha, descripción e importe)",
+      invoices: "Facturas (CSV, XLS o XLSX del e-fatura o una hoja parecida)",
+      lines: "Extracto (CSV, XLS o XLSX con fecha, descripción e importe)",
       window: "Días entre la factura y el movimiento",
       windowHelp: "Un movimiento cuenta si cae entre 3 días antes de la factura y este número de días después.",
       sample: "Probar con el ejemplo",
@@ -111,7 +121,12 @@
       openInv: "Facturas sin movimiento",
       openLine: "Movimientos sin factura",
       strong: "Fuerte",
+      medium: "Probable",
       likely: "Por importe y fecha",
+      oneM: "coincidencia", manyM: "coincidencias",
+      oneI: "factura pendiente", manyI: "facturas pendientes",
+      oneL: "movimiento pendiente", manyL: "movimientos pendientes",
+      oneA: "ambiguo", manyA: "ambiguos",
       summary: "{m} coincidencias · {i} facturas pendientes · {l} movimientos pendientes",
       colDate: "Fecha",
       colName: "Emisor",
@@ -140,8 +155,8 @@
       privacy: "No se envía nada. Puede desconectar internet después de cargar la página."
     },
     fr: {
-      invoices: "Factures (CSV e-fatura ou une feuille du même genre)",
-      lines: "Relevé (CSV avec date, libellé et montant)",
+      invoices: "Factures (CSV, XLS ou XLSX e-fatura ou une feuille du même genre)",
+      lines: "Relevé (CSV, XLS ou XLSX avec date, libellé et montant)",
       window: "Jours entre la facture et le mouvement",
       windowHelp: "Un mouvement compte s'il tombe entre 3 jours avant la facture et ce nombre de jours après.",
       sample: "Essayer l'exemple",
@@ -156,7 +171,12 @@
       openInv: "Factures sans mouvement",
       openLine: "Mouvements sans facture",
       strong: "Fort",
+      medium: "Probable",
       likely: "Par montant et date",
+      oneM: "correspondance", manyM: "correspondances",
+      oneI: "facture ouverte", manyI: "factures ouvertes",
+      oneL: "mouvement ouvert", manyL: "mouvements ouverts",
+      oneA: "ambigu", manyA: "ambigus",
       summary: "{m} correspondances · {i} factures ouvertes · {l} mouvements ouverts",
       colDate: "Date",
       colName: "Émetteur",
@@ -185,8 +205,8 @@
       privacy: "Rien n'est envoyé. Vous pouvez couper internet une fois la page chargée."
     },
     de: {
-      invoices: "Rechnungen (e-fatura-CSV oder ein ähnliches Blatt)",
-      lines: "Kontoauszug (CSV mit Datum, Verwendungszweck und Betrag)",
+      invoices: "Rechnungen (CSV, XLS oder XLSX, e-fatura oder ein ähnliches Blatt)",
+      lines: "Kontoauszug (CSV, XLS oder XLSX mit Datum, Verwendungszweck und Betrag)",
       window: "Tage zwischen Rechnung und Buchung",
       windowHelp: "Eine Buchung zählt, wenn sie zwischen 3 Tagen vor der Rechnung und dieser Anzahl Tage danach liegt.",
       sample: "Beispiel ausprobieren",
@@ -201,7 +221,12 @@
       openInv: "Rechnungen ohne Buchung",
       openLine: "Buchungen ohne Rechnung",
       strong: "Stark",
+      medium: "Wahrscheinlich",
       likely: "Nach Betrag und Datum",
+      oneM: "Treffer", manyM: "Treffer",
+      oneI: "offene Rechnung", manyI: "offene Rechnungen",
+      oneL: "offene Buchung", manyL: "offene Buchungen",
+      oneA: "mehrdeutig", manyA: "mehrdeutig",
       summary: "{m} Treffer · {i} offene Rechnungen · {l} offene Buchungen",
       colDate: "Datum",
       colName: "Aussteller",
@@ -264,7 +289,7 @@
     if (m.refHit) bits.push(t.whyRef);
     if (m.nameHit) bits.push(t.whyName);
     if (!bits.length) bits.push(t.whyDate);
-    var label = m.kind === "ambiguous" ? t.ambiguous : (m.kind === "strong" ? t.strong : t.likely);
+    var label = m.kind === "ambiguous" ? t.ambiguous : m.kind === "strong" ? t.strong : m.kind === "medium" ? t.medium : t.likely;
     return label + " · " + bits.join(", ");
   }
   function fill(msg) {
@@ -412,11 +437,11 @@
     exportBtn.disabled = !result || !result.matched;
     out.innerHTML = "";
     if (!result) return;
-    var summary = t.summary
-      .replace("{m}", String(result.matched.length))
-      .replace("{i}", String(result.openInvoices.length))
-      .replace("{l}", String(result.openLines.length));
-    if (result.ambiguous && result.ambiguous.length) summary += " · " + result.ambiguous.length + " " + t.ambiguous.toLowerCase();
+    function nphrase(n, one, many) { return n + " " + (n === 1 ? one : many); }
+    var summary = nphrase(result.matched.length, t.oneM, t.manyM) + " · " +
+      nphrase(result.openInvoices.length, t.oneI, t.manyI) + " · " +
+      nphrase(result.openLines.length, t.oneL, t.manyL);
+    if (result.ambiguous && result.ambiguous.length) summary += " · " + nphrase(result.ambiguous.length, t.oneA, t.manyA);
     out.appendChild(el("p", "lead", summary));
     if (result.duplicates && result.duplicates.length) {
       out.appendChild(el("p", "note", t.dupNote));
@@ -469,7 +494,7 @@
     result.matched.push({
       invoice: pair.invoice,
       line: pair.line,
-      kind: (pair.nifHit || pair.refHit || pair.nameHit) ? "strong" : "likely",
+      kind: (pair.nifHit || pair.refHit) ? "strong" : (pair.nameHit ? "medium" : "likely"),
       days: pair.days,
       nifHit: pair.nifHit,
       refHit: pair.refHit,

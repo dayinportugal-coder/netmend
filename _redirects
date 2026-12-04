@@ -133,4 +133,10 @@
 /recibos-verdes/  /en/recibos-verdes/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
 /recibos-verdes/  /en/recibos-verdes/  302!  Country=es
 
+# Missing pages under a language prefix go to that language's hub.
+# No "!" so a file that exists is served as itself.
+/fr/*  /fr/tools/  302
+/de/*  /de/tools/  302
+/es/*  /es/tools/  302
+
 

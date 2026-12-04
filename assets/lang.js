@@ -222,12 +222,21 @@
     return lang === "pt" ? "" : "/" + lang;
   }
 
+  /* Tools that exist only in Portuguese or English. Menus in es/fr/de link there
+     with a language mark, instead of the language home. */
+  var ALT = {
+    "/sepa/": { es: "/es/fichero-sepa/", fr: "/en/sepa/", de: "/en/sepa/", mark: { fr: "EN", de: "EN" } },
+    "/recibos-verdes/": { es: "/en/recibos-verdes/", fr: "/en/recibos-verdes/", de: "/en/recibos-verdes/", mark: { es: "EN", fr: "EN", de: "EN" } },
+    "/recibos-verdes/declaracao-trimestral/": { es: "/en/freelancer-portugal-quarterly/", fr: "/en/freelancer-portugal-quarterly/", de: "/en/freelancer-portugal-quarterly/", mark: { es: "EN", fr: "EN", de: "EN" } },
+    "/recibos-verdes/irs-anexo-b/": { es: "/en/recibos-verdes/irs-anexo-b/", fr: "/en/recibos-verdes/irs-anexo-b/", de: "/en/recibos-verdes/irs-anexo-b/", mark: { es: "EN", fr: "EN", de: "EN" } }
+  };
+
   function localizedTarget(base) {
     if (LOCALIZED[base]) return base;
     var parts = base.split("/").filter(Boolean);
-    while (parts.length) {
+    while (parts.length > 1) {
       parts.pop();
-      var cand = parts.length ? "/" + parts.join("/") + "/" : "/";
+      var cand = "/" + parts.join("/") + "/";
       if (LOCALIZED[cand]) return cand;
     }
     return "/tools/";
@@ -240,10 +249,21 @@
       if (base.indexOf("/recibos-verdes/declaracao-trimestral") === 0) return "/en/freelancer-portugal-quarterly/";
       return base === "/" ? "/en/" : "/en" + base;
     }
-    if (lang === "es" && (base === "/sepa/" || localizedTarget(base) === "/sepa/")) return "/es/fichero-sepa/";
-    var target = localizedTarget(base);
-    if (lang === "es" && target === "/sepa/") return "/es/fichero-sepa/";
-    return target === "/" ? "/" + lang + "/" : "/" + lang + target;
+    if (lang === "es" && base === "/sepa/") return "/es/fichero-sepa/";
+    var target = LOCALIZED[base] ? base : localizedTarget(base);
+    if (!LOCALIZED[target]) target = "/tools/";
+    return "/" + lang + (target === "/" ? "/" : target);
+  }
+
+  function menuHref(lang, href) {
+    if ((lang === "es" || lang === "fr" || lang === "de") && ALT[href] && ALT[href][lang]) return ALT[href][lang];
+    return urlFor(lang, href);
+  }
+
+  function menuMark(lang, href) {
+    var row = ALT[href];
+    if (!row || !row.mark || (lang !== "es" && lang !== "fr" && lang !== "de")) return "";
+    return row.mark[lang] ? " (" + row.mark[lang] + ")" : "";
   }
 
   function readCookie(name) {
@@ -310,7 +330,17 @@
     else document.body.appendChild(bar);
   }
 
+  function hasToolsCss() {
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    var i;
+    for (i = 0; i < links.length; i++) {
+      if ((links[i].getAttribute("href") || "").indexOf("tools.css") >= 0) return true;
+    }
+    return false;
+  }
+
   function renderHeader(lang, p) {
+    if (!hasToolsCss()) return;
     var header = document.querySelector("body > header");
     if (!header) {
       header = document.createElement("header");
@@ -375,9 +405,9 @@
       panel.className = "cat-panel";
       cat.links.forEach(function (link) {
         var a = document.createElement("a");
-        a.href = urlFor(lang, link.href);
+        a.href = menuHref(lang, link.href);
         var b = document.createElement("b");
-        b.textContent = link.name;
+        b.textContent = link.name + menuMark(lang, link.href);
         var s = document.createElement("span");
         s.textContent = link.desc;
         a.appendChild(b);
@@ -487,8 +517,10 @@
 
   var p = pathOf();
   var cur = currentLang(p);
-  renderHeader(cur, p);
-  ensureCrumbs(cur, p);
+  if (hasToolsCss()) {
+    renderHeader(cur, p);
+    ensureCrumbs(cur, p);
+  }
 
   var stored = readCookie(COOKIE);
   if (LANGS.indexOf(stored) < 0) {

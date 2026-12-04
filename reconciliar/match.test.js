@@ -44,8 +44,8 @@ assert.strictEqual(nc.line.dir, "in");
 assert.strictEqual(nc.invoice.abs, 1000);
 
 var loja = byDoc("FT E/1");
-assert.ok(loja && loja.nameHit, "supplier name in the description is a signal");
-assert.strictEqual(loja.kind, "strong");
+assert.ok(loja && !loja.nameHit, "a generic word such as loja is not a supplier name");
+assert.strictEqual(loja.kind, "likely");
 
 var openDocs = result.openInvoices.map(function (x) { return x.doc; }).sort();
 assert.deepStrictEqual(openDocs, ["FT C/3", "FT D/9"]);

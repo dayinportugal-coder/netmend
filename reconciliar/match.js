@@ -278,7 +278,12 @@
     }).filter(Boolean);
   }
 
-  var NAME_STOP = { lda: 1, ltda: 1, sa: 1, ltd: 1, limitada: 1, unipessoal: 1, exemplo: 1, example: 1, gmbh: 1, sl: 1, slu: 1, inc: 1, llc: 1, the: 1, de: 1, da: 1, do: 1, das: 1, dos: 1, and: 1 };
+  var NAME_STOP = {
+    lda: 1, ltda: 1, sa: 1, ldaa: 1, ltd: 1, limitada: 1, unipessoal: 1, exemplo: 1, example: 1,
+    gmbh: 1, sl: 1, slu: 1, inc: 1, llc: 1, the: 1, de: 1, da: 1, do: 1, das: 1, dos: 1, and: 1,
+    loja: 1, compra: 1, compras: 1, cartao: 1, pagamento: 1, pagamentos: 1, servicos: 1, servico: 1,
+    comercio: 1, consultoria: 1, restaurante: 1, portugal: 1, debito: 1, credito: 1, multibanco: 1, mbway: 1
+  };
 
   function nameTokens(name) {
     var cleaned = String(name || "").replace(/^\d{9}\s*[-–]\s*/, "");
@@ -338,7 +343,7 @@
       refHit: refHit,
       nameHit: nameMatched,
       days: day,
-      kind: signal ? "strong" : "likely"
+      kind: (nifHit || refHit) ? "strong" : (nameMatched ? "medium" : "likely")
     };
   }
 

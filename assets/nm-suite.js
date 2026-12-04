@@ -29,7 +29,7 @@
   }
   var EXTRA = {
     es: {
-      "Your Gemini API key (free)": "Tu clave de la API de Gemini (gratis)",
+      "Your Gemini API key (free)": "Su clave de la API de Gemini (gratis)",
       "Gemini API key": "Clave de la API de Gemini",
       "Save key": "Guardar clave",
       "Show": "Mostrar",
@@ -109,17 +109,17 @@
       inp.value = ""; inp.placeholder = t("Key saved in this browser (paste a new one to replace it)", "Chave guardada neste browser (cole outra para a substituir)", "Clave guardada en este navegador (pega otra para sustituirla)");
       st.innerHTML = '<span class="ok">' + t("Gemini key saved on this device only.", "Chave Gemini guardada só neste aparelho.", "Clave de Gemini guardada solo en este dispositivo.") + "</span> " + t("It goes only to Google, never to Netmend.", "Vai só para a Google, nunca para a Netmend.", "Va solo a Google, nunca a Netmend.");
     } else {
-      inp.placeholder = t("Paste your Gemini API key", "Cole a chave da API Gemini", "Pega tu clave de la API de Gemini");
+      inp.placeholder = t("Paste your Gemini API key", "Cole a chave da API Gemini", "Pegue su clave de la API de Gemini");
       st.textContent = t("No key saved yet. A free key from Google AI Studio is enough.", "Ainda não há chave. Uma chave grátis do Google AI Studio chega.", "Aún no hay clave. Basta una clave gratuita de Google AI Studio.");
     }
   }
   function renderKeyBox(el) {
     el.className = "xpw-key nm-key";
     el.innerHTML =
-      '<h3 style="margin:0 0 6px">' + t("Your Gemini API key (free)", "A sua chave da API Gemini (grátis)", "Tu clave de la API de Gemini (gratis)") + "</h3>" +
+      '<h3 style="margin:0 0 6px">' + t("Your Gemini API key (free)", "A sua chave da API Gemini (grátis)", "Su clave de la API de Gemini (gratis)") + "</h3>" +
       "<ol><li>" + t("Open <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> and sign in with any Google account.", "Abra <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> e entre com uma conta Google.", "Abra <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> e inicie sesión con una cuenta de Google.") + "</li>" +
       "<li>" + t("Click <b>Create API key</b>. The free tier is enough.", "Clique em <b>Create API key</b>. O plano grátis chega.", "Pulse <b>Create API key</b>. El plan gratuito basta.") + "</li>" +
-      "<li>" + t("Paste it here and click Save. It is stored only in this browser and shared by all Netmend tools on this device.", "Cole-a aqui e clique em Guardar. Fica só neste browser e serve a todas as ferramentas Netmend neste aparelho.", "Pégala aquí y pulsa Guardar. Se queda solo en este navegador y la comparten las herramientas de Netmend en este dispositivo.") + "</li></ol>" +
+      "<li>" + t("Paste it here and click Save. It is stored only in this browser and shared by all Netmend tools on this device.", "Cole-a aqui e clique em Guardar. Fica só neste browser e serve a todas as ferramentas Netmend neste aparelho.", "Péguela aquí y pulse Guardar. Se queda solo en este navegador y la comparten las herramientas de Netmend en este dispositivo.") + "</li></ol>" +
       '<label for="nm-key-input">' + t("Gemini API key", "Chave da API Gemini", "Clave de la API de Gemini") + "</label>" +
       '<input id="nm-key-input" type="password" autocomplete="off" spellcheck="false">' +
       '<p style="margin-top:12px"><button class="btn" type="button" id="nm-key-save">' + t("Save key", "Guardar chave", "Guardar clave") + "</button> " +
