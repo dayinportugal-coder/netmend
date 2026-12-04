@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relevé bancaire PDF vers CSV · Netmend</title>
+<meta name="description" content="Convertissez un relevé PDF en CSV dans le navigateur. Le fichier n’est pas envoyé.">
+<link rel="canonical" href="https://netmend.app/fr/statement-to-csv/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/statement-to-csv/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/statement-to-csv/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/statement-to-csv/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/statement-to-csv/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/statement-to-csv/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/statement-to-csv/">
+<meta property="og:title" content="Relevé bancaire PDF vers CSV · Netmend">
+<meta property="og:description" content="Convertissez un relevé PDF en CSV dans le navigateur. Le fichier n’est pas envoyé.">
+<meta property="og:url" content="https://netmend.app/fr/statement-to-csv/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+
+</head>
+<body>
+<header><div class="wrap"><a href="/fr/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Relevé PDF vers <span>CSV</span></h1><p>Le texte est lu sur cet ordinateur. Rien n’est envoyé.</p></div></div><section><div class="wrap"><div class="tool"><label for="file">Relevé PDF</label><input id="file" type="file" accept="application/pdf"><p class="note"><button id="demo" type="button" class="btn ghost" data-src="/samples/demo-statement.pdf">Essayer le relevé de démonstration</button></p><div class="row"><div><label for="mode">Résultat</label><select id="mode"><option value="tx">Opérations seulement</option><option value="all">Toutes les lignes de texte</option></select></div><div><label for="fmt">Format des nombres</label><select id="fmt"><option value="auto">Détecter</option><option value="eu">Européen 1.234,56</option><option value="us">Royaume-Uni/États-Unis 1,234.56</option></select></div><div><label for="sep">CSV pour</label><select id="sep"><option value=";">Excel en Europe (;)</option><option value=",">Excel Royaume-Uni/États-Unis ou Sheets (,)</option></select></div></div><div id="out" hidden><p id="stats" class="note"></p><p><button id="dl" class="btn" disabled>Télécharger le CSV</button></p><div class="scroll"><table id="preview"></table></div><p class="note">Vérifiez les totaux avec le relevé avant d’utiliser le fichier.</p></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Fait par Pedro Carvalho au Portugal · Pas de traceurs ni de publicité. Un seul cookie technique pour retenir la langue.</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script><script src="/statement-to-csv/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconcile invoices and a bank statement in the browser · Netmend</title>
+<meta name="description" content="Match an e-fatura CSV to statement lines by amount, date, NIF and reference. The files never leave this device.">
+<link rel="canonical" href="https://netmend.app/en/reconciliar/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/reconciliar/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/reconciliar/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/reconciliar/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/reconciliar/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/reconciliar/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/reconciliar/">
+<meta property="og:title" content="Reconcile invoices and a bank statement in the browser · Netmend">
+<meta property="og:description" content="Match an e-fatura CSV to statement lines by amount, date, NIF and reference. The files never leave this device.">
+<meta property="og:url" content="https://netmend.app/en/reconciliar/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+
+</head>
+<body>
+<header><div class="wrap"><a href="/en/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Invoices and the statement, <span>side by side</span></h1><p>A strong match uses the NIF or the document reference. A supplier name on its own is labelled likely. An amount-and-date match is labelled separately.</p></div></div><section><div class="wrap"><div id="reconcile"></div><h2 style="margin-top:28px">FAQ</h2><details><summary>What counts as a match?</summary><p>The amount must be equal to the cent, in the same direction (a credit note matches money in). The bank date may fall from 3 days before the invoice up to the window you set. If the description contains the NIF or the document number, the row is marked strong.</p></details><details><summary>Does this touch the bank or e-fatura?</summary><p>No. The page only reads the files you choose and builds an Excel file. It does not send payments or change the portal.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Made by Pedro Carvalho in Portugal · No trackers and no ads. Only a technical cookie to remember the language.</div></div></footer>
+<script src="/assets/vendor/xlsx.mini.min.js"></script><script src="/reconciliar/match.js"></script><script src="/reconciliar/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

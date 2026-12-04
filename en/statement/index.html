@@ -5,6 +5,9 @@
 <link rel="canonical" href="https://netmend.app/en/statement/">
 <link rel="alternate" hreflang="pt-PT" href="https://netmend.app/statement/">
 <link rel="alternate" hreflang="en" href="https://netmend.app/en/statement/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/statement/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/statement/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/statement/">
 <link rel="alternate" hreflang="x-default" href="https://netmend.app/statement/">
 <meta property="og:title" content="Bank statement PDF to Excel &amp; CSV">
 <meta property="og:description" content="Convert bank statement PDFs to Excel in seconds, in your browser. Files never leave your computer. Statement Pro is paid once.">
@@ -42,7 +45,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:760px){ .ba{grid-template-columns:1fr} .hero-actions .btn{flex:1 1 100%}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bank statement PDF to Excel & CSV","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","url":"https://netmend.app/en/statement/","description":"Convert bank statement PDFs to Excel and CSV in your browser. In the default mode the file is processed locally and does not leave your computer.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free: first page of one statement a day"},{"@type":"Offer","price":"29","priceCurrency":"USD","name":"Statement Pro, one-time"}],"publisher":{"@type":"Organization","name":"Netmend","url":"https://netmend.app/en/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bank statement PDF to Excel & CSV","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","url":"https://netmend.app/en/statement/","description":"Convert bank statement PDFs to Excel and CSV in your browser. In the default mode the file is processed locally and does not leave your computer.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free: first page of one statement a day"}],"publisher":{"@type":"Organization","name":"Netmend","url":"https://netmend.app/en/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does my bank statement leave my computer?","acceptedAnswer":{"@type":"Answer","text":"In the default mode, no. The page is processed locally: Mozilla's pdf.js reads the PDF in your browser and builds the spreadsheet on your computer. After the page and its libraries have loaded, that conversion still works if you disconnect. Nothing is uploaded to a Netmend server. Two optional steps do use the network: activating Pro checks the licence key with Gumroad, and Pro AI mode sends the extracted text to Google's Gemini API with your own key."}},{"@type":"Question","name":"What is free, and what does Pro add?","acceptedAnswer":{"@type":"Answer","text":"Free converts one statement a day in this browser, and only the first page, to Excel or CSV. Statement Pro is paid once. It reads every page, converts several PDFs at once (one sheet per file plus a combined sheet), and unlocks optional AI mode for messy text layouts."}},{"@type":"Question","name":"Which PDFs and layouts does it read?","acceptedAnswer":{"@type":"Answer","text":"Text PDFs, where you can select the words. There is no separate parser per bank, and there is no OCR. A row is kept when it starts with a date the parser recognises and ends with amounts that have two decimal places. Dates can be numeric (12/11/2026, 12.11.2026, 12-11-2026, 2026-11-12, with or without a year) or a day plus a month name in plain letters. Amounts can be European 1.234,56 or UK/US 1,234.56, with optional euro, dollar or pound signs. Scans, photos and password-protected PDFs are not read."}},{"@type":"Question","name":"Does it check the totals against the printed statement?","acceptedAnswer":{"@type":"Answer","text":"No. The tool does not reconcile the running balance with the opening or closing total printed on the PDF. Compare them yourself before you bookkeep, and keep the original PDF."}},{"@type":"Question","name":"How do I buy Statement Pro?","acceptedAnswer":{"@type":"Answer","text":"Pro is paid once, on Gumroad. The licence key is in the receipt. Paste it on this page and click Activate. Gumroad offers a 14-day refund. Questions go to dayinportugal@gmail.com."}}]}</script> </head><body>
 <header><div class="wrap"><a href="/en/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a>
 <nav><a href="/en/tools/">All tools</a><a href="#app">Use it free</a><a class="cta" data-pro-buy href="https://portugaldiary.gumroad.com/l/netmend-statement">Pro · </a><span class="lang-switch" role="navigation" aria-label="Language"><a href="/statement/" hreflang="pt-PT" lang="pt-PT" data-lang="pt">PT</a><span aria-hidden="true">|</span><a href="/en/statement/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/es/" hreflang="es" lang="es" data-lang="es">ES</a></span></nav></div></header>
@@ -130,8 +133,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </div>
 <div id="nm-key" style="margin-top:18px"></div>
 </div></section> <section id="price"><div class="wrap">
-<h2> one-time vs –29/month elsewhere</h2>
-<p class="lead">Typical subscription converters charge –29 a month. Statement Pro is one payment of . The default converter still runs in your browser.</p>
+<h2>The converter stays in the browser</h2>
+<p class="lead">The default converter runs in this browser. Optional steps that use the network are described beside the form. This page does not show a price.</p>
 <div id="nm-license"></div>
 <p class="note">The button uses the Statement Pro product already listed for this tool. After you pay, Gumroad emails a licence key. Paste it above. 14-day refund on that checkout. Questions: <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
 </div></section> <section class="alt" id="formats"><div class="wrap">
@@ -165,10 +168,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </div>
 </div></section> <section class="alt" id="faq"><div class="wrap"><h2>FAQ</h2>
 <details><summary>Does my bank statement leave my computer?</summary><p>In the default mode, no. The page is processed locally: Mozilla's pdf.js reads the PDF in your browser and builds the spreadsheet on your computer. After the page and its libraries have loaded, that conversion still works if you disconnect. Nothing is uploaded to a Netmend server. Two optional steps do use the network: activating Pro checks the licence key with Gumroad, and Pro AI mode sends the extracted text to Google's Gemini API with your own key.</p></details>
-<details><summary>What is free, and what does Pro add?</summary><p>Free converts one statement a day in this browser, and only the first page, to Excel or CSV. Statement Pro is paid once. It reads every page, converts several PDFs at once (one sheet per file plus a combined sheet), and unlocks optional AI mode for messy text layouts.</p></details>
+
 <details><summary>Which PDFs and layouts does it read?</summary><p>Text PDFs, where you can select the words. There is no separate parser per bank, and there is no OCR. A row is kept when it starts with a date the parser recognises and ends with amounts that have two decimal places. Dates can be numeric (12/11/2026, 12.11.2026, 12-11-2026, 2026-11-12, with or without a year) or a day plus a month name in plain letters. Amounts can be European 1.234,56 or UK/US 1,234.56, with optional euro, dollar or pound signs. Scans, photos and password-protected PDFs are not read. The exact header words are in the formats section above.</p></details>
 <details><summary>Does it check the totals against the printed statement?</summary><p>No. The tool does not reconcile the running balance with the opening or closing total printed on the PDF. Compare them yourself before you bookkeep, and keep the original PDF.</p></details>
-<details><summary>How do I buy Statement Pro?</summary><p>Pro is paid once, on Gumroad. The licence key is in the receipt. Paste it on this page and click Activate. Gumroad offers a 14-day refund. Questions go to <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p></details>
+
 </div></section> <section id="cta"><div class="wrap">
 <h2>Convert a statement, or keep every page</h2>
 <p class="lead">Convert bank statement PDFs to Excel in seconds, in your browser. Files never leave your computer.</p>
@@ -185,7 +188,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <div><h4>More</h4><a href="/en/chat-pdf/">Chat with PDF</a><a href="/en/certificates/">Certificates</a><a href="/en/statement/">Statement → Excel</a></div>
 <div><h4>Netmend</h4><a href="/en/tools/">All tools</a><a href="/en/#services">Services</a><a href="mailto:dayinportugal@gmail.com?subject=Netmend">Contact</a></div>
 </div>
-<div class="f-bottom">© 2026 Netmend · Made by Pedro Carvalho in Portugal · , no sign-up. Your files, text and Gemini key stay in your browser. Heuristic conversion does not leave this device. AI mode, if you switch it on, goes only to Google's Gemini API. Licences are checked with Gumroad. No trackers and no ads. Only a technical cookie to remember the language.</div>
+<div class="f-bottom">© 2026 Netmend · Made by Pedro Carvalho in Portugal · No sign-up. Your files, text and Gemini key stay in your browser. Heuristic conversion does not leave this device. AI mode, if you switch it on, goes only to Google's Gemini API. Licences are checked with Gumroad. No trackers and no ads. Only a technical cookie to remember the language.</div>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>

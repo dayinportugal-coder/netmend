@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rapprocher factures et relevé dans le navigateur · Netmend</title>
+<meta name="description" content="Croisez un CSV e-fatura avec les lignes d’un relevé, par montant, date, NIF et référence. Les fichiers ne quittent jamais cet appareil.">
+<link rel="canonical" href="https://netmend.app/fr/reconciliar/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/reconciliar/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/reconciliar/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/reconciliar/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/reconciliar/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/reconciliar/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/reconciliar/">
+<meta property="og:title" content="Rapprocher factures et relevé dans le navigateur · Netmend">
+<meta property="og:description" content="Croisez un CSV e-fatura avec les lignes d’un relevé, par montant, date, NIF et référence. Les fichiers ne quittent jamais cet appareil.">
+<meta property="og:url" content="https://netmend.app/fr/reconciliar/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+
+</head>
+<body>
+<header><div class="wrap"><a href="/fr/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Factures et relevé, <span>côte à côte</span></h1><p>Une correspondance forte utilise le NIF ou la référence du document. Le nom du fournisseur, seul, est marqué probable. Le rapprochement par montant et date est signalé à part.</p></div></div><section><div class="wrap"><div id="reconcile"></div><h2 style="margin-top:28px">FAQ</h2><details><summary>Qu’est-ce qui compte comme correspondance ?</summary><p>Le montant doit être égal au centime, dans le même sens (un avoir correspond à une entrée). La date du mouvement peut aller de 3 jours avant la facture jusqu’au délai que vous choisissez. Si le libellé contient le NIF ou le numéro, la ligne est marquée forte.</p></details><details><summary>Cela touche-t-il la banque ou l’e-fatura ?</summary><p>Non. La page lit seulement les fichiers choisis et construit un Excel. Elle n’envoie aucun paiement et ne modifie pas le portail.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Fait par Pedro Carvalho au Portugal · Pas de traceurs ni de publicité. Un seul cookie technique pour retenir la langue.</div></div></footer>
+<script src="/assets/vendor/xlsx.mini.min.js"></script><script src="/reconciliar/match.js"></script><script src="/reconciliar/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>
