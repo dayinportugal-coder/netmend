@@ -278,6 +278,33 @@
     }).filter(Boolean);
   }
 
+  var NAME_STOP = { lda: 1, ltda: 1, sa: 1, ltd: 1, limitada: 1, unipessoal: 1, exemplo: 1, example: 1, gmbh: 1, sl: 1, slu: 1, inc: 1, llc: 1, the: 1, de: 1, da: 1, do: 1, das: 1, dos: 1, and: 1 };
+
+  function nameTokens(name) {
+    var cleaned = String(name || "").replace(/^\d{9}\s*[-–]\s*/, "");
+    return norm(cleaned).split(/[^a-z0-9]+/).filter(function (w) {
+      return w.length >= 4 && !NAME_STOP[w];
+    });
+  }
+
+  function nameHit(inv, hay) {
+    var tokens = nameTokens(inv.name);
+    var i, hit = 0, longHit = false;
+    for (i = 0; i < tokens.length; i++) {
+      if (hay.indexOf(tokens[i]) >= 0) {
+        hit++;
+        if (tokens[i].length >= 4) longHit = true;
+      }
+    }
+    return longHit && hit >= 1;
+  }
+
+  function docKey(inv) {
+    var doc = norm(inv.doc || inv.atcud || "");
+    if (!doc) return "";
+    return (inv.nif || "") + "|" + doc;
+  }
+
   function scorePair(inv, line, windowDays) {
     if (!inv || !line) return null;
     if (inv.abs !== line.abs) return null;
@@ -285,6 +312,7 @@
     var hay = norm(line.description);
     var nifHit = !!(inv.nif && (hay.indexOf(inv.nif) >= 0 || line.nifs.indexOf(inv.nif) >= 0));
     var refHit = false;
+    var nameMatched = nameHit(inv, hay);
     var r, token;
     for (r = 0; r < inv.refs.length; r++) {
       token = norm(inv.refs[r]);
@@ -292,13 +320,15 @@
     }
     var day = daysBetween(inv.date, line.date);
     var inWindow = day != null && day >= -3 && day <= windowDays;
-    if (!nifHit && !refHit && !inWindow) return null;
-    if (!nifHit && !refHit && day == null) return null;
+    var signal = nifHit || refHit || nameMatched;
+    if (!signal && !inWindow) return null;
+    if (!signal && day == null) return null;
     var score = 100;
     if (nifHit) score += 40;
     if (refHit) score += 35;
+    if (nameMatched) score += 30;
     if (inWindow) score += 20 - Math.min(15, Math.abs(day));
-    else if (nifHit || refHit) {
+    else if (signal) {
       if (day != null && (day < -15 || day > 60)) return null;
       score += 4;
     }
@@ -306,8 +336,9 @@
       score: score,
       nifHit: nifHit,
       refHit: refHit,
+      nameHit: nameMatched,
       days: day,
-      kind: (nifHit || refHit) ? "strong" : "likely"
+      kind: signal ? "strong" : "likely"
     };
   }
 
@@ -331,22 +362,51 @@
       var db = b.s.days == null ? 999 : Math.abs(b.s.days);
       return da - db;
     });
+    var dupGroups = {};
+    invoices.forEach(function (inv) {
+      var key = docKey(inv);
+      if (!key) return;
+      (dupGroups[key] = dupGroups[key] || []).push(inv);
+    });
+    var duplicateIds = {};
+    var duplicates = [];
+    Object.keys(dupGroups).forEach(function (key) {
+      if (dupGroups[key].length < 2) return;
+      dupGroups[key].forEach(function (inv) {
+        duplicateIds[inv.id] = true;
+        inv.duplicate = true;
+      });
+      duplicates.push(dupGroups[key].slice());
+    });
+    var ambiguousIds = {};
+    pairs.forEach(function (p) {
+      var same = pairs.filter(function (q) {
+        return q !== p && q.s.score === p.s.score && (q.i === p.i || q.j === p.j) &&
+          Math.abs(q.s.days || 0) === Math.abs(p.s.days || 0);
+      });
+      if (same.length || duplicateIds[invoices[p.i].id]) ambiguousIds[p.i + ":" + p.j] = true;
+    });
     var usedI = {};
     var usedL = {};
     var matched = [];
+    var ambiguous = [];
     pairs.forEach(function (p) {
-      if (usedI[p.i] || usedL[p.j]) return;
-      if (p.s.kind === "likely") {
-        var rivals = pairs.filter(function (q) {
-          return !usedI[q.i] && !usedL[q.j] && q.s.kind === "likely" && q.s.score === p.s.score && (q.i === p.i || q.j === p.j) && q !== p;
+      if (ambiguousIds[p.i + ":" + p.j]) {
+        ambiguous.push({
+          invoice: invoices[p.i],
+          line: lines[p.j],
+          kind: "ambiguous",
+          days: p.s.days,
+          nifHit: p.s.nifHit,
+          refHit: p.s.refHit,
+          nameHit: p.s.nameHit,
+          score: p.s.score
         });
-        if (rivals.length) {
-          var tie = rivals.some(function (q) {
-            return Math.abs(q.s.days || 0) === Math.abs(p.s.days || 0);
-          });
-          if (tie) return;
-        }
+        usedI[p.i] = true;
+        usedL[p.j] = true;
+        return;
       }
+      if (usedI[p.i] || usedL[p.j]) return;
       usedI[p.i] = true;
       usedL[p.j] = true;
       matched.push({
@@ -356,6 +416,7 @@
         days: p.s.days,
         nifHit: p.s.nifHit,
         refHit: p.s.refHit,
+        nameHit: p.s.nameHit,
         score: p.s.score
       });
     });
@@ -366,6 +427,8 @@
       invoices: invoices,
       lines: lines,
       matched: matched,
+      ambiguous: ambiguous,
+      duplicates: duplicates,
       openInvoices: openInvoices,
       openLines: openLines
     };

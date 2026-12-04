@@ -27,12 +27,74 @@
     if (l.indexOf("de") === 0) return "de";
     return "pt";
   }
+  var EXTRA = {
+    es: {
+      "Your Gemini API key (free)": "Tu clave de la API de Gemini (gratis)",
+      "Gemini API key": "Clave de la API de Gemini",
+      "Save key": "Guardar clave",
+      "Show": "Mostrar",
+      "Hide": "Ocultar",
+      "Remove key": "Borrar clave",
+      "Paste a key first.": "Pegue primero una clave.",
+      "Paste your Gemini API key": "Pegue su clave de la API de Gemini",
+      "Key saved in this browser (paste a new one to replace it)": "Clave guardada en este navegador (pegue otra para sustituirla)",
+      "Gemini key saved on this device only.": "Clave de Gemini guardada solo en este dispositivo.",
+      "It goes only to Google, never to Netmend.": "Va solo a Google, nunca a Netmend.",
+      "No key saved yet. A free key from Google AI Studio is enough.": "Aún no hay clave. Basta una clave gratuita de Google AI Studio.",
+      "Free": "Gratis",
+      "Activate": "Activar",
+      "Copied": "Copiado",
+      "Open <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> and sign in with any Google account.": "Abra <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> e inicie sesión con una cuenta de Google.",
+      "Click <b>Create API key</b>. The free tier is enough.": "Pulse <b>Create API key</b>. El plan gratuito basta.",
+      "Paste it here and click Save. It is stored only in this browser and shared by all Netmend tools on this device.": "Péguela aquí y pulse Guardar. Se queda solo en este navegador y la comparten las herramientas de Netmend en este dispositivo."
+    },
+    fr: {
+      "Your Gemini API key (free)": "Votre clé API Gemini (gratuite)",
+      "Gemini API key": "Clé API Gemini",
+      "Save key": "Enregistrer la clé",
+      "Show": "Afficher",
+      "Hide": "Masquer",
+      "Remove key": "Effacer la clé",
+      "Paste a key first.": "Collez d’abord une clé.",
+      "Paste your Gemini API key": "Collez votre clé API Gemini",
+      "Key saved in this browser (paste a new one to replace it)": "Clé enregistrée dans ce navigateur (collez-en une autre pour la remplacer)",
+      "Gemini key saved on this device only.": "Clé Gemini enregistrée seulement sur cet appareil.",
+      "It goes only to Google, never to Netmend.": "Elle ne va que chez Google, jamais chez Netmend.",
+      "No key saved yet. A free key from Google AI Studio is enough.": "Pas encore de clé. Une clé gratuite de Google AI Studio suffit.",
+      "Free": "Gratuit",
+      "Activate": "Activer",
+      "Copied": "Copié",
+      "Open <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> and sign in with any Google account.": "Ouvrez <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> et connectez-vous avec un compte Google.",
+      "Click <b>Create API key</b>. The free tier is enough.": "Cliquez sur <b>Create API key</b>. L’offre gratuite suffit.",
+      "Paste it here and click Save. It is stored only in this browser and shared by all Netmend tools on this device.": "Collez-la ici et cliquez sur Enregistrer. Elle reste dans ce navigateur et sert à tous les outils Netmend sur cet appareil."
+    },
+    de: {
+      "Your Gemini API key (free)": "Ihr Gemini-API-Schlüssel (kostenlos)",
+      "Gemini API key": "Gemini-API-Schlüssel",
+      "Save key": "Schlüssel speichern",
+      "Show": "Anzeigen",
+      "Hide": "Verbergen",
+      "Remove key": "Schlüssel löschen",
+      "Paste a key first.": "Fügen Sie zuerst einen Schlüssel ein.",
+      "Paste your Gemini API key": "Fügen Sie Ihren Gemini-API-Schlüssel ein",
+      "Key saved in this browser (paste a new one to replace it)": "Schlüssel in diesem Browser gespeichert (einen neuen einfügen, um ihn zu ersetzen)",
+      "Gemini key saved on this device only.": "Gemini-Schlüssel nur auf diesem Gerät gespeichert.",
+      "It goes only to Google, never to Netmend.": "Er geht nur zu Google, nie zu Netmend.",
+      "No key saved yet. A free key from Google AI Studio is enough.": "Noch kein Schlüssel. Ein kostenloser Schlüssel von Google AI Studio genügt.",
+      "Free": "Kostenlos",
+      "Activate": "Aktivieren",
+      "Copied": "Kopiert",
+      "Open <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> and sign in with any Google account.": "Öffnen Sie <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\">aistudio.google.com</a> und melden Sie sich mit einem Google-Konto an.",
+      "Click <b>Create API key</b>. The free tier is enough.": "Klicken Sie auf <b>Create API key</b>. Das kostenlose Kontingent genügt.",
+      "Paste it here and click Save. It is stored only in this browser and shared by all Netmend tools on this device.": "Fügen Sie ihn hier ein und klicken Sie auf Speichern. Er bleibt in diesem Browser und gilt für alle Netmend-Werkzeuge auf diesem Gerät."
+    }
+  };
   function t(en, pt, es, fr, de) {
     var l = nmLang();
     if (l === "en") return en;
-    if (l === "es") return es || en;
-    if (l === "fr") return fr || en;
-    if (l === "de") return de || en;
+    if (l === "es") return (EXTRA.es && EXTRA.es[en]) || es || en;
+    if (l === "fr") return fr || (EXTRA.fr && EXTRA.fr[en]) || en;
+    if (l === "de") return de || (EXTRA.de && EXTRA.de[en]) || en;
     return pt;
   }
 
@@ -97,12 +159,14 @@
   };
   NM.paintRemain = function () {
     var el = $("nm-remain"); if (!el) return;
-    if (NM.isPro()) { el.innerHTML = '<span class="ok">' + t("Pro active: no daily limit.", "Pro ativo: sem limite diário.", "Pro activo: sin límite diario.") + "</span>"; return; }
+    if (NM.isPro()) { el.innerHTML = '<span class="ok">' + t("Pro active: no daily limit.", "Pro ativo: sem limite diário.", "Pro activo: sin límite diario.", "Pro actif : pas de limite quotidienne.", "Pro aktiv: kein Tageslimit.") + "</span>"; return; }
     var n = NM.remaining();
     el.textContent = t(
-      n + " of " + cfg.freeLimit + " free " + (cfg.unit || "uses") + " left today in this browser.",
-      n + " de " + cfg.freeLimit + " grátis (" + (cfg.unit || "utilizações") + ") hoje neste browser.",
-      n + " de " + cfg.freeLimit + " gratis (" + (cfg.unit || "usos") + ") hoy en este navegador."
+      n + " of " + cfg.freeLimit + " left today in this browser.",
+      n + " de " + cfg.freeLimit + " ainda hoje neste browser.",
+      n + " de " + cfg.freeLimit + " restantes hoy en este navegador.",
+      n + " sur " + cfg.freeLimit + " restants aujourd’hui dans ce navigateur.",
+      n + " von " + cfg.freeLimit + " heute in diesem Browser übrig."
     );
   };
   NM.limitMsg = function () {
@@ -226,10 +290,42 @@
   };
   NM.friendlyError = function (err) {
     var m = String((err && err.message) || err);
-    if (m === "NOKEY") return "Save your free Gemini API key first (box above). It stays in this browser.";
-    if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|401|403/i.test(m)) return "Google rejected the API key. Copy the whole key again from aistudio.google.com.";
-    if (/quota|RESOURCE_EXHAUSTED|429/i.test(m)) return "Google's free quota for your key is used up for now. Wait a minute and try again.";
-    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "The browser could not reach Google's Gemini API. Check your connection. Nothing was sent to Netmend.";
+    var l = nmLang();
+    function pick(en, pt, es, fr, de) {
+      if (l === "pt") return pt;
+      if (l === "es") return es;
+      if (l === "fr") return fr;
+      if (l === "de") return de;
+      return en;
+    }
+    if (m === "NOKEY") return pick(
+      "Save your free Gemini API key first (box above). It stays in this browser.",
+      "Guarde primeiro a chave gratuita da API Gemini (caixa acima). Fica neste browser.",
+      "Guarde primero la clave gratuita de la API de Gemini (recuadro de arriba). Se queda en este navegador.",
+      "Enregistrez d’abord la clé gratuite de l’API Gemini (cadre ci-dessus). Elle reste dans ce navigateur.",
+      "Speichern Sie zuerst den kostenlosen Gemini-API-Schlüssel (Kasten oben). Er bleibt in diesem Browser."
+    );
+    if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|401|403/i.test(m)) return pick(
+      "Google rejected the API key. Copy the whole key again from aistudio.google.com.",
+      "A Google recusou a chave. Copie a chave inteira outra vez em aistudio.google.com.",
+      "Google rechazó la clave. Copie la clave entera otra vez en aistudio.google.com.",
+      "Google a refusé la clé. Copiez toute la clé à nouveau sur aistudio.google.com.",
+      "Google hat den Schlüssel abgelehnt. Kopieren Sie den ganzen Schlüssel erneut von aistudio.google.com."
+    );
+    if (/quota|RESOURCE_EXHAUSTED|429/i.test(m)) return pick(
+      "Google's free quota for your key is used up for now. Wait a minute and try again.",
+      "A quota gratuita da Google para esta chave esgotou-se por agora. Espere um minuto e tente outra vez.",
+      "La cuota gratuita de Google para esta clave se agotó por ahora. Espere un minuto e inténtelo de nuevo.",
+      "Le quota gratuit de Google pour cette clé est épuisé pour l’instant. Attendez une minute et réessayez.",
+      "Das kostenlose Google-Kontingent für diesen Schlüssel ist vorerst aufgebraucht. Warten Sie eine Minute und versuchen Sie es erneut."
+    );
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return pick(
+      "The browser could not reach Google's Gemini API. Check your connection. Nothing was sent to Netmend.",
+      "O browser não chegou à API Gemini da Google. Verifique a ligação. Nada foi enviado à Netmend.",
+      "El navegador no llegó a la API Gemini de Google. Compruebe la conexión. No se envió nada a Netmend.",
+      "Le navigateur n’a pas atteint l’API Gemini de Google. Vérifiez la connexion. Rien n’a été envoyé à Netmend.",
+      "Der Browser hat die Gemini-API von Google nicht erreicht. Prüfen Sie die Verbindung. An Netmend wurde nichts gesendet."
+    );
     return m;
   };
   NM.fileToPart = function (file) {

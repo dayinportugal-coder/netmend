@@ -17,14 +17,11 @@
     "/fr/": 1, "/fr/tools/": 1,
     "/de/": 1, "/de/tools/": 1
   };
-  /* Paths that exist as a real page in es, fr and de (Spanish SEPA keeps /es/fichero-sepa/). */
-  var FULL = {
+  /* es/fr/de pages that are real translations. Anything else falls back to that language's hub.
+     Spanish SEPA stays at /es/fichero-sepa/. English keeps its own URLs. */
+  var LOCALIZED = {
     "/": 1, "/tools/": 1, "/reconciliar/": 1, "/statement/": 1, "/statement-to-csv/": 1,
-    "/excel-functions/": 1, "/formula/": 1, "/efatura/": 1, "/sepa/": 1, "/chat-pdf/": 1,
-    "/recibos-verdes/": 1, "/recibos-verdes/declaracao-trimestral/": 1, "/recibos-verdes/irs-anexo-b/": 1,
-    "/guides/": 1, "/slides/": 1, "/quiz/": 1, "/resume/": 1, "/askvideo/": 1, "/certificates/": 1,
-    "/x-post-writer/": 1, "/review-replies/": 1, "/shots/": 1, "/pin-maker/": 1, "/wall-of-love/": 1,
-    "/x-reach-checker/": 1, "/sheets-ai/": 1, "/blur/": 1
+    "/excel-functions/": 1, "/formula/": 1, "/efatura/": 1, "/chat-pdf/": 1, "/guides/": 1
   };
 
   var COPY = {
@@ -37,14 +34,12 @@
         ]},
         { id: "excel", label: "Excel / CSV", links: [
           { href: "/excel-functions/", name: "Tradutor de fórmulas", desc: "Nomes e separadores em 6 línguas" },
-          { href: "/formula/", name: "Fórmula a partir de texto", desc: "Descreva o que a célula deve fazer" },
-          { href: "/statement-to-csv/", name: "Extrato PDF para CSV", desc: "Texto do PDF, neste computador" }
+          { href: "/formula/", name: "Fórmula a partir de texto", desc: "Descreva o que a célula deve fazer" }
         ]},
         { id: "banks", label: "Bancos e SEPA", links: [
           { href: "/statement/", name: "Extrato para Excel", desc: "PDF com texto para .xlsx" },
           { href: "/statement-to-csv/", name: "Extrato para CSV", desc: "Notas para 30 bancos" },
-          { href: "/sepa/", name: "Ficheiro SEPA", desc: "Folha de pagamentos para XML" },
-          { href: "/reconciliar/", name: "Reconciliar faturas", desc: "e-fatura contra o extrato" }
+          { href: "/sepa/", name: "Ficheiro SEPA", desc: "Folha de pagamentos para XML" }
         ]},
         { id: "invoices", label: "Faturas e e-fatura", links: [
           { href: "/efatura/", name: "e-fatura para Excel", desc: "IVA por fornecedor e trimestre" },
@@ -71,14 +66,12 @@
         ]},
         { id: "excel", label: "Excel / CSV", links: [
           { href: "/excel-functions/", name: "Formula translator", desc: "Names and separators in 6 languages" },
-          { href: "/formula/", name: "Formula from plain words", desc: "Describe what the cell should do" },
-          { href: "/statement-to-csv/", name: "Statement PDF to CSV", desc: "The PDF text stays on this computer" }
+          { href: "/formula/", name: "Formula from plain words", desc: "Describe what the cell should do" }
         ]},
         { id: "banks", label: "Banks and SEPA", links: [
           { href: "/statement/", name: "Statement to Excel", desc: "Text PDFs to .xlsx" },
           { href: "/statement-to-csv/", name: "Statement to CSV", desc: "Notes for 30 banks" },
-          { href: "/sepa/", name: "SEPA file", desc: "A payment sheet to XML" },
-          { href: "/reconciliar/", name: "Reconcile invoices", desc: "e-fatura against the statement" }
+          { href: "/sepa/", name: "SEPA file", desc: "A payment sheet to XML" }
         ]},
         { id: "invoices", label: "Invoices and e-fatura", links: [
           { href: "/efatura/", name: "e-fatura to Excel", desc: "VAT by supplier and quarter" },
@@ -105,14 +98,12 @@
         ]},
         { id: "excel", label: "Excel / CSV", links: [
           { href: "/excel-functions/", name: "Traductor de fórmulas", desc: "Nombres y separadores en 6 idiomas" },
-          { href: "/formula/", name: "Fórmula a partir de texto", desc: "Describa lo que debe hacer la celda" },
-          { href: "/statement-to-csv/", name: "Extracto PDF a CSV", desc: "El texto del PDF se queda en el ordenador" }
+          { href: "/formula/", name: "Fórmula a partir de texto", desc: "Describa lo que debe hacer la celda" }
         ]},
         { id: "banks", label: "Bancos y SEPA", links: [
           { href: "/statement/", name: "Extracto a Excel", desc: "PDF con texto a .xlsx" },
           { href: "/statement-to-csv/", name: "Extracto a CSV", desc: "Notas para 30 bancos" },
-          { href: "/sepa/", name: "Fichero SEPA", desc: "Una hoja de pagos a XML" },
-          { href: "/reconciliar/", name: "Conciliar facturas", desc: "e-fatura contra el extracto" }
+          { href: "/sepa/", name: "Fichero SEPA", desc: "Una hoja de pagos a XML" }
         ]},
         { id: "invoices", label: "Facturas y e-fatura", links: [
           { href: "/efatura/", name: "e-fatura a Excel", desc: "IVA por proveedor y trimestre" },
@@ -139,14 +130,12 @@
         ]},
         { id: "excel", label: "Excel / CSV", links: [
           { href: "/excel-functions/", name: "Traducteur de formules", desc: "Noms et séparateurs en 6 langues" },
-          { href: "/formula/", name: "Formule à partir du texte", desc: "Décrivez ce que la cellule doit faire" },
-          { href: "/statement-to-csv/", name: "Relevé PDF vers CSV", desc: "Le texte du PDF reste sur cet ordinateur" }
+          { href: "/formula/", name: "Formule à partir du texte", desc: "Décrivez ce que la cellule doit faire" }
         ]},
         { id: "banks", label: "Banques et SEPA", links: [
           { href: "/statement/", name: "Relevé vers Excel", desc: "PDF avec texte vers .xlsx" },
           { href: "/statement-to-csv/", name: "Relevé vers CSV", desc: "Notes pour 30 banques" },
-          { href: "/sepa/", name: "Fichier SEPA", desc: "Une feuille de paiements vers XML" },
-          { href: "/reconciliar/", name: "Rapprocher les factures", desc: "e-fatura contre le relevé" }
+          { href: "/sepa/", name: "Fichier SEPA", desc: "Une feuille de paiements vers XML" }
         ]},
         { id: "invoices", label: "Factures et e-fatura", links: [
           { href: "/efatura/", name: "e-fatura vers Excel", desc: "TVA par fournisseur et par trimestre" },
@@ -173,14 +162,12 @@
         ]},
         { id: "excel", label: "Excel / CSV", links: [
           { href: "/excel-functions/", name: "Formelübersetzer", desc: "Namen und Trennzeichen in 6 Sprachen" },
-          { href: "/formula/", name: "Formel aus einem Satz", desc: "Beschreiben Sie, was die Zelle tun soll" },
-          { href: "/statement-to-csv/", name: "Auszug PDF zu CSV", desc: "Der PDF-Text bleibt auf diesem Gerät" }
+          { href: "/formula/", name: "Formel aus einem Satz", desc: "Beschreiben Sie, was die Zelle tun soll" }
         ]},
         { id: "banks", label: "Banken und SEPA", links: [
           { href: "/statement/", name: "Auszug zu Excel", desc: "Text-PDF zu .xlsx" },
           { href: "/statement-to-csv/", name: "Auszug zu CSV", desc: "Hinweise zu 30 Banken" },
-          { href: "/sepa/", name: "SEPA-Datei", desc: "Eine Zahlliste zu XML" },
-          { href: "/reconciliar/", name: "Rechnungen abgleichen", desc: "e-fatura gegen den Auszug" }
+          { href: "/sepa/", name: "SEPA-Datei", desc: "Eine Zahlliste zu XML" }
         ]},
         { id: "invoices", label: "Rechnungen und e-fatura", links: [
           { href: "/efatura/", name: "e-fatura zu Excel", desc: "MwSt. nach Lieferant und Quartal" },
@@ -235,28 +222,28 @@
     return lang === "pt" ? "" : "/" + lang;
   }
 
-  function hasFull(base) {
-    if (FULL[base]) return true;
+  function localizedTarget(base) {
+    if (LOCALIZED[base]) return base;
     var parts = base.split("/").filter(Boolean);
-    while (parts.length > 1) {
+    while (parts.length) {
       parts.pop();
-      if (FULL["/" + parts.join("/") + "/"]) return "/" + parts.join("/") + "/";
+      var cand = parts.length ? "/" + parts.join("/") + "/" : "/";
+      if (LOCALIZED[cand]) return cand;
     }
-    return false;
+    return "/tools/";
   }
 
   function urlFor(lang, p) {
     var base = toPt(p || pathOf());
-    if (lang === "en" && base.indexOf("/recibos-verdes/declaracao-trimestral") === 0) return "/en/freelancer-portugal-quarterly/";
-    if (lang === "es" && base === "/sepa/") return "/es/fichero-sepa/";
     if (lang === "pt") return base;
-    var full = hasFull(base);
-    var target = base;
-    if (full !== true) target = full || "/tools/";
-    if (lang === "en" && target.indexOf("/recibos-verdes/declaracao-trimestral") === 0) return "/en/freelancer-portugal-quarterly/";
+    if (lang === "en") {
+      if (base.indexOf("/recibos-verdes/declaracao-trimestral") === 0) return "/en/freelancer-portugal-quarterly/";
+      return base === "/" ? "/en/" : "/en" + base;
+    }
+    if (lang === "es" && (base === "/sepa/" || localizedTarget(base) === "/sepa/")) return "/es/fichero-sepa/";
+    var target = localizedTarget(base);
     if (lang === "es" && target === "/sepa/") return "/es/fichero-sepa/";
-    if (target === "/") return prefix(lang) + "/";
-    return prefix(lang) + target;
+    return target === "/" ? "/" + lang + "/" : "/" + lang + target;
   }
 
   function readCookie(name) {
@@ -299,7 +286,7 @@
   function showBanner(fromLang, targetLang, href) {
     try { if (sessionStorage.getItem(DISMISS) === "1") return; } catch (e) {}
     if (document.getElementById("nm-lang-banner")) return;
-    var copy = COPY[fromLang] || COPY.en;
+    var copy = COPY[targetLang] || COPY.en;
     var name = copy.names[targetLang] || targetLang;
     var bar = document.createElement("div");
     bar.id = "nm-lang-banner";
@@ -325,7 +312,10 @@
 
   function renderHeader(lang, p) {
     var header = document.querySelector("body > header");
-    if (!header) return;
+    if (!header) {
+      header = document.createElement("header");
+      document.body.insertBefore(header, document.body.firstChild);
+    }
     var copy = COPY[lang] || COPY.pt;
     header.classList.add("site-header");
     var home = urlFor(lang, "/");
@@ -456,7 +446,6 @@
   }
 
   function ensureCrumbs(lang, p) {
-    if (document.querySelector(".crumbs")) return;
     var base = toPt(p);
     if (base === "/") return;
     var copy = COPY[lang] || COPY.pt;
@@ -475,8 +464,17 @@
     if (hit) {
       nav.appendChild(document.createTextNode(" · "));
       nav.appendChild(document.createTextNode(hit.link.name));
+    } else {
+      var title = (document.title || "").split("·")[0].trim();
+      if (title) {
+        nav.appendChild(document.createTextNode(" · "));
+        nav.appendChild(document.createTextNode(title));
+      }
     }
-    var host = document.querySelector(".hero .wrap") || document.querySelector("main") || document.querySelector("section .wrap");
+    var old = document.querySelectorAll(".crumbs");
+    var i;
+    for (i = 0; i < old.length; i++) old[i].remove();
+    var host = document.querySelector(".hero .wrap") || document.querySelector("main") || document.querySelector("section .wrap") || document.querySelector(".w");
     if (!host) return;
     host.insertBefore(nav, host.firstChild);
   }

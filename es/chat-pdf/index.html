@@ -1,78 +1,64 @@
 <!doctype html>
-<html lang="es-ES"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hablar con un PDF: preguntas y el número de página · Netmend</title>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hablar con un PDF: preguntas y número de página · Netmend</title>
 <meta name="description" content="Haga preguntas a un PDF. Las respuestas citan la página. La clave Gemini es suya y el fichero no pasa por un servidor de Netmend.">
 <link rel="canonical" href="https://netmend.app/es/chat-pdf/">
-<meta property="og:url" content="https://netmend.app/es/chat-pdf/">
 <link rel="alternate" hreflang="pt-PT" href="https://netmend.app/chat-pdf/">
 <link rel="alternate" hreflang="en" href="https://netmend.app/en/chat-pdf/">
 <link rel="alternate" hreflang="es" href="https://netmend.app/es/chat-pdf/">
 <link rel="alternate" hreflang="fr" href="https://netmend.app/fr/chat-pdf/">
 <link rel="alternate" hreflang="de" href="https://netmend.app/de/chat-pdf/">
 <link rel="alternate" hreflang="x-default" href="https://netmend.app/chat-pdf/">
-<meta property="og:title" content="Hablar con un PDF: preguntas y el número de página · Netmend">
+<meta property="og:title" content="Hablar con un PDF: preguntas y número de página · Netmend">
 <meta property="og:description" content="Haga preguntas a un PDF. Las respuestas citan la página. La clave Gemini es suya y el fichero no pasa por un servidor de Netmend.">
-<meta property="og:image" content="https://netmend.app/chat-pdf/og.png">
+<meta property="og:url" content="https://netmend.app/es/chat-pdf/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#07080b">
 <link rel="stylesheet" href="/assets/tools.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Netmend Chat PDF", "url": "https://netmend.app/en/chat-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD"}], "publisher": {"@type": "Organization", "name": "Netmend", "url": "https://netmend.app/en/"}}</script> </head><body>
-<header><div class="wrap"><a href="/en/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a>
-<nav><a href="/en/tools/">All tools</a><a href="#app">Use it free</a><a class="cta" href="#pro">Pro lifetime</a><span class="lang-switch" role="navigation" aria-label="Language"><a href="/chat-pdf/" hreflang="pt-PT" lang="pt-PT" data-lang="pt">PT</a><span aria-hidden="true">|</span><a href="/en/chat-pdf/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="/es/" hreflang="es" lang="es" data-lang="es">ES</a></span></nav></div></header>
+</head>
+<body>
+<header><div class="wrap"><a href="/es"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
 <div class="hero"><div class="wrap">
-<p class="crumbs"><a href="/en/">Netmend</a> · <a href="/en/tools/">Tools</a> · Netmend Chat PDF</p>
 <h1>Pregunte al PDF y <span>vea el número de página</span></h1>
-<p>Suelte un contrato, un informe o un manual y pregunte en lenguaje llano. La respuesta indica la página.</p>
-<div class="pills"><span>10 free questions a day</span><span>Answers cite pages</span><span>Your own Gemini key</span><span>No upload to Netmend</span></div>
-<p style="margin-top:18px"><a class="btn" href="#app">Chat with a PDF</a></p>
+<p>Suelte un contrato, un informe o un manual y pregunte en lenguaje llano. La respuesta indica la página. El fichero va de este navegador a Google con su clave.</p>
+<div class="pills"><span>10 preguntas al día · La respuesta cita la página · Su clave Gemini · Nada se guarda en Netmend</span></div>
+<p style="margin-top:18px"><a class="btn" href="#app">Hablar con un PDF</a></p>
 </div></div>
 <section class="alt" id="app"><div class="wrap">
-<h2>Chat with your PDF</h2>
+<h2>Hablar con su PDF</h2>
 <div id="nm-key"></div>
 <div class="tool" style="margin-top:18px">
 <label for="pdf">PDF. El texto va de este navegador a Google con su clave.</label>
-<input id="pdf" type="file" accept="application/pdf" multiple>
+<input id="pdf" type="file" accept="application/pdf">
 <p class="note" id="files"></p>
 <div class="nm-actions" id="starters" hidden>
-<button class="btn ghost" type="button" data-q="Summarise this document in 5 bullet points.">Resumir</button>
-<button class="btn ghost" type="button" data-q="List every date, deadline, amount and obligation in this document, with page numbers.">Dates, amounts, obligations</button>
-<button class="btn ghost" type="button" data-q="What are the main risks or things I should be careful about in this document?">Risks to watch</button>
-<button class="btn ghost" type="button" data-q="Explain this document to me like I am new to the subject.">Explain simply</button>
+<button class="btn ghost" type="button" data-q="Resume este documento en 5 puntos.">Resumir</button>
+<button class="btn ghost" type="button" data-q="Enumera cada fecha, plazo, importe y obligación, con el número de página.">Fechas, importes y obligaciones</button>
+<button class="btn ghost" type="button" data-q="¿Cuáles son los riesgos o lo que debo vigilar en este documento?">Riesgos</button>
+<button class="btn ghost" type="button" data-q="Explícame este documento como si el tema fuera nuevo para mí.">Explicar con sencillez</button>
 </div>
 <div class="nm-chat" id="chat"></div>
 <div class="nm-inline" style="margin-top:12px"><input id="q" type="text" placeholder="Pregunta sobre el PDF"><button class="btn" type="button" id="ask">Preguntar</button></div>
 <p class="note" id="nm-remain"></p>
 <p class="note" id="status"></p>
-<p class="nm-actions"><button class="btn ghost" type="button" id="export">Export chat (Pro)</button><button class="btn ghost" type="button" id="reset">New chat</button></p>
-</div>
-</div></section> <section><div class="wrap">
-<h2>Good for</h2>
-<div class="grid">
-<div class="card"><b>Contracts and terms</b><p>"What is the notice period?", "Who pays if it breaks?" with the clause and page.</p></div>
-<div class="card"><b>Papers and reports</b><p>Methods, findings and limitations in plain language, figures explained.</p></div>
-<div class="card"><b>Manuals and forms</b><p>"How do I reset it?", "Which box do I fill in for a freelancer?" without reading 80 pages.</p></div>
-</div></div></section> <section class="alt" id="pro"><div class="wrap">
-<h2>Chat PDF Pro: once</h2>
-<p class="lead">PDF chat apps usually cost to a month. Pro is one payment.</p>
-<div id="nm-license"></div>
-</div></section> <section><div class="wrap"><h2>FAQ</h2>
-<details><summary>¿Adónde va el PDF?</summary><p>Del navegador a la API Gemini de Google, con su clave, para cada pregunta. No hay servidor de Netmend.</p></details>
-<details><summary>Do scanned PDFs work?</summary><p>Yes. Gemini reads the page images too, including tables and charts. Files up to about 19 MB.</p></details>
-<details><summary>What does Pro add?</summary><p>No daily limit, up to 5 PDFs in one chat (compare versions, offers or papers), and export of the chat as Markdown.</p></details>
-<details><summary>Can I trust the answers?</summary><p>Answers come with page numbers so you can check them. For legal or medical decisions, check with a professional.</p></details>
-</div></section>
-<section><div class="wrap"><h2>More Netmend tools</h2><div class="toolsnav"><a href="/en/slides/">Netmend Slides</a><a href="/en/sheets-ai/">Sheets AI</a><a href="/en/askvideo/">AskVideo</a><a href="/en/quiz/">Quiz maker</a><a href="/en/chat-pdf/">Chat with PDF</a><a href="/en/certificates/">Certificates</a><a href="/en/x-post-writer/">X Post Writer</a><a href="/en/tools/">All tools</a></div></div></section>
-<footer class="site-footer"><div class="wrap">
-<div class="f-grid">
-<div class="f-brand"><a href="/en/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30" loading="lazy"></a><p>Small, private AI tools that run in your browser with your own free Gemini key. No account, no server, no trackers.</p></div>
-<div><h4>AI tools</h4><a href="/en/slides/">Netmend Slides</a><a href="/en/sheets-ai/">Sheets AI</a><a href="/en/askvideo/">AskVideo</a><a href="/en/quiz/">Quiz maker</a></div>
-<div><h4>More</h4><a href="/en/chat-pdf/">Chat with PDF</a><a href="/en/certificates/">Certificates</a><a href="/en/x-post-writer/">X Post Writer</a></div>
-<div><h4>Netmend</h4><a href="/en/tools/">All tools</a><a href="/en/#services">Services</a><a href="mailto:dayinportugal@gmail.com?subject=Netmend">Contact</a></div>
-</div>
-<div class="f-bottom">© 2026 Netmend · Made by Pedro Carvalho in Portugal · , no sign-up. Your files, text and Gemini key stay in your browser and go only to Google's Gemini API. Licences are checked with Gumroad. No trackers and no ads. Only a technical cookie to remember the language.</div>
-</div></footer>
+<p class="nm-actions"><button class="btn ghost" type="button" id="export">Exportar la conversación</button><button class="btn ghost" type="button" id="reset">Nueva conversación</button></p>
+</div></div></section>
+<section><div class="wrap"><h2>Sirve para</h2><div class="grid">
+<div class="card"><b>Contratos</b><p>«¿Cuál es el plazo de aviso?» con la cláusula y la página.</p></div>
+<div class="card"><b>Informes</b><p>Métodos, resultados y límites en lenguaje llano.</p></div>
+<div class="card"><b>Manuales</b><p>«¿Cómo se reinicia?» sin leer ochenta páginas.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Preguntas</h2><details><summary>¿Adónde va el PDF?</summary><p>Del navegador a la API Gemini de Google, con su clave, para cada pregunta. No hay servidor de Netmend y no se guarda nada al cerrar la pestaña.</p></details><details><summary>¿Sirven los PDF escaneados?</summary><p>Sí, cuando Gemini lee la imagen de la página. Ficheros de hasta unos 19 MB.</p></details><details><summary>¿Puedo fiarme de la respuesta?</summary><p>La respuesta trae el número de página para que la compruebe. En decisiones legales o médicas, confirme con un profesional.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Hecho por Pedro Carvalho en Portugal · Sin rastreadores ni publicidad. Solo una cookie técnica para recordar el idioma.</div></div></footer>
 <script src="/assets/nm-products.js"></script><script src="/assets/nm-suite.js"></script><script src="/chat-pdf/app.js"></script>
 <script src="/assets/lang.js"></script>
-</body></html>
+</body>
+</html>

@@ -17,107 +17,120 @@
 /pt/recibos-verdes  /recibos-verdes/  301!
 /freelancer-portugal-quarterly  /en/freelancer-portugal-quarterly/  301!
 
+
 # /
 /  /index.html  200!  Language=pt
 /  /index.html  200!  Country=pt,br
 /  /es/  302!  Language=es
-/  /es/  302!  Country=es
 /  /fr/  302!  Language=fr
-/  /fr/  302!  Country=fr
 /  /de/  302!  Language=de
-/  /de/  302!  Country=de,at
 /  /en/  302!  Language=en
 /  /en/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/  /es/  302!  Country=es
+/  /fr/  302!  Country=fr
+/  /de/  302!  Country=de,at
+
 
 # /tools/
 /tools/  /tools/index.html  200!  Language=pt
 /tools/  /tools/index.html  200!  Country=pt,br
 /tools/  /es/tools/  302!  Language=es
-/tools/  /es/tools/  302!  Country=es
 /tools/  /fr/tools/  302!  Language=fr
-/tools/  /fr/tools/  302!  Country=fr
 /tools/  /de/tools/  302!  Language=de
-/tools/  /de/tools/  302!  Country=de,at
 /tools/  /en/tools/  302!  Language=en
 /tools/  /en/tools/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/tools/  /es/tools/  302!  Country=es
+/tools/  /fr/tools/  302!  Country=fr
+/tools/  /de/tools/  302!  Country=de,at
+
 
 # /statement/
 /statement/  /statement/index.html  200!  Language=pt
 /statement/  /statement/index.html  200!  Country=pt,br
 /statement/  /es/statement/  302!  Language=es
-/statement/  /es/statement/  302!  Country=es
 /statement/  /en/statement/  302!  Language=en
 /statement/  /en/statement/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/statement/  /es/statement/  302!  Country=es
+
 
 # /statement-to-csv/
 /statement-to-csv/  /statement-to-csv/index.html  200!  Language=pt
 /statement-to-csv/  /statement-to-csv/index.html  200!  Country=pt,br
 /statement-to-csv/  /es/statement-to-csv/  302!  Language=es
-/statement-to-csv/  /es/statement-to-csv/  302!  Country=es
 /statement-to-csv/  /en/statement-to-csv/  302!  Language=en
 /statement-to-csv/  /en/statement-to-csv/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/statement-to-csv/  /es/statement-to-csv/  302!  Country=es
+
 
 # /excel-functions/
 /excel-functions/  /excel-functions/index.html  200!  Language=pt
 /excel-functions/  /excel-functions/index.html  200!  Country=pt,br
 /excel-functions/  /es/excel-functions/  302!  Language=es
-/excel-functions/  /es/excel-functions/  302!  Country=es
 /excel-functions/  /en/excel-functions/  302!  Language=en
 /excel-functions/  /en/excel-functions/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/excel-functions/  /es/excel-functions/  302!  Country=es
+
 
 # /guides/
 /guides/  /guides/index.html  200!  Language=pt
 /guides/  /guides/index.html  200!  Country=pt,br
 /guides/  /es/guides/  302!  Language=es
-/guides/  /es/guides/  302!  Country=es
 /guides/  /en/guides/  302!  Language=en
 /guides/  /en/guides/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/guides/  /es/guides/  302!  Country=es
+
 
 # /compare/
 /compare/  /compare/index.html  200!  Language=pt
 /compare/  /compare/index.html  200!  Country=pt,br
 /compare/  /en/compare/  302!  Language=es
-/compare/  /en/compare/  302!  Country=es
 /compare/  /en/compare/  302!  Language=en
 /compare/  /en/compare/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/compare/  /en/compare/  302!  Country=es
+
 
 # /x-growth/
 /x-growth/  /x-growth/index.html  200!  Language=pt
 /x-growth/  /x-growth/index.html  200!  Country=pt,br
 /x-growth/  /en/x-growth/  302!  Language=es
-/x-growth/  /en/x-growth/  302!  Country=es
 /x-growth/  /en/x-growth/  302!  Language=en
 /x-growth/  /en/x-growth/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/x-growth/  /en/x-growth/  302!  Country=es
+
 
 # /sepa/
 /sepa/  /sepa/index.html  200!  Language=pt
 /sepa/  /sepa/index.html  200!  Country=pt,br
 /sepa/  /es/fichero-sepa/  302!  Language=es
-/sepa/  /es/fichero-sepa/  302!  Country=es
 /sepa/  /en/sepa/  302!  Language=en
 /sepa/  /en/sepa/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/sepa/  /es/fichero-sepa/  302!  Country=es
+
 
 # /efatura/
 /efatura/  /efatura/index.html  200!  Language=pt
 /efatura/  /efatura/index.html  200!  Country=pt,br
 /efatura/  /es/efatura/  302!  Language=es
-/efatura/  /es/efatura/  302!  Country=es
 /efatura/  /en/efatura/  302!  Language=en
 /efatura/  /en/efatura/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/efatura/  /es/efatura/  302!  Country=es
+
 
 # /formula/
 /formula/  /formula/index.html  200!  Language=pt
 /formula/  /formula/index.html  200!  Country=pt,br
 /formula/  /es/formula/  302!  Language=es
-/formula/  /es/formula/  302!  Country=es
 /formula/  /en/formula/  302!  Language=en
 /formula/  /en/formula/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/formula/  /es/formula/  302!  Country=es
+
 
 # /recibos-verdes/
 /recibos-verdes/  /recibos-verdes/index.html  200!  Language=pt
 /recibos-verdes/  /recibos-verdes/index.html  200!  Country=pt,br
-/recibos-verdes/  /es/recibos-verdes/  302!  Language=es
-/recibos-verdes/  /es/recibos-verdes/  302!  Country=es
+/recibos-verdes/  /en/recibos-verdes/  302!  Language=es
 /recibos-verdes/  /en/recibos-verdes/  302!  Language=en
 /recibos-verdes/  /en/recibos-verdes/  302!  Language=it,nl,pl,sv,da,no,nb,nn,fi,cs,sk,sl,hr,hu,ro,bg,el,ru,uk,tr,ar,he,fa,hi,th,vi,id,ms,zh,ja,ko,ca,gl,eu,ga,cy,is,lt,lv,et,sq,mk,sr,bs,mt,af,sw,hy,ka,az,kk,uz,bn,ta,te,ur,pa,ne,si,my,km,lo,am
+/recibos-verdes/  /en/recibos-verdes/  302!  Country=es
+
 

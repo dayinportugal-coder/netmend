@@ -209,6 +209,11 @@ footer{font-size:13px;color:var(--faint);padding:24px 0;border-top:1px solid var
 .nm-install-fixed{position:fixed;right:14px;bottom:14px;z-index:70;background:#131419}
 .nm-install:hover{background:#1b1d24}
 .nm-ios-hint{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;margin:0 auto;max-width:420px;background:#131419;color:#9aa1ad;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:8px 12px;font-size:13px;text-align:center}
+#rec-out .scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+#rec-out .rec-cards{display:none}
+.rec-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#131419;margin:0 0 10px}
+.rec-card p{margin:0 0 6px}
+@media(max-width:700px){#rec-out .scroll{display:none}#rec-out .rec-cards{display:block}}
 
 /* Category header */
 .site-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
@@ -247,3 +252,8 @@ footer{font-size:13px;color:var(--faint);padding:24px 0;border-top:1px solid var
   .cat-panel{position:static;display:block;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 0 8px 8px}
   .cat:hover .cat-panel{display:block}
 }
+#rec-out .scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+#rec-out .rec-cards{display:none}
+.rec-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#131419;margin:0 0 10px}
+.rec-card p{margin:0 0 6px}
+@media(max-width:700px){#rec-out .scroll{display:none}#rec-out .rec-cards{display:block}}

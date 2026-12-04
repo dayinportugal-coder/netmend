@@ -55,3 +55,9 @@ Bank-by-bank guides, Excel function guides, X growth articles, and the long bodi
 ## Footer
 
 Identity on the new pages is “Pedro Carvalho”. No address, phone or NIF was added.
+
+## Review follow-up (same PR)
+
+French, German and Spanish formula and chat-pdf pages are written in that language, without Pro, Gumroad or a price. Placeholder pages that only linked to English (quiz, slides, blur, and the rest of that list, plus French and German SEPA and the recibos copies) were removed from the site, the sitemap and hreflang. The switcher sends those paths to the hub in that language. Spanish SEPA stays at `/es/fichero-sepa/`. The cited recibos calculator stays in Portuguese and English.
+
+hreflang lists only versions that exist, with `x-default` on the Portuguese URL. Redirect rules keep `Country=pt,br` with Portuguese, then every `Language=` rule, then the other countries. The “available in” banner uses the visitor’s language. Breadcrumbs are rebuilt in the current language and no longer sit next to the old PT|EN|ES links. Pages without a header (`/blur/`, `/quiz/`, `/sheets-ai/`, `/samples/` and the English copies) get the shared header. Reconciliation flags duplicate invoices, lists ambiguous pairs for a person to choose, treats a supplier name in the description as a signal, reads XLS and XLSX, and shows a clear error when a file has no movements. Amounts use a fixed grouping (`4.656,14 €` in Portuguese, Spanish and German; `4 656,14 €` in French). The cache name is `netmend-20261204b`.

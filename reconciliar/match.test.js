@@ -43,9 +43,9 @@ assert.ok(nc, "credit note matched to an incoming line");
 assert.strictEqual(nc.line.dir, "in");
 assert.strictEqual(nc.invoice.abs, 1000);
 
-var likely = result.matched.filter(function (m) { return m.kind === "likely"; });
-assert.strictEqual(likely.length, 1);
-assert.strictEqual(likely[0].invoice.doc, "FT E/1");
+var loja = byDoc("FT E/1");
+assert.ok(loja && loja.nameHit, "supplier name in the description is a signal");
+assert.strictEqual(loja.kind, "strong");
 
 var openDocs = result.openInvoices.map(function (x) { return x.doc; }).sort();
 assert.deepStrictEqual(openDocs, ["FT C/3", "FT D/9"]);
@@ -67,8 +67,24 @@ var tie = R.reconcile([
   ["2026-03-02", "OUTRO GENERICO", "-50,00"]
 ], { windowDays: 21 });
 assert.strictEqual(tie.matched.length, 0, "equal likely matches are left for a person to decide");
-assert.strictEqual(tie.openInvoices.length, 2);
-assert.strictEqual(tie.openLines.length, 2);
+assert.ok(tie.ambiguous.length >= 2, "ties are listed as ambiguous");
+assert.strictEqual(tie.openInvoices.length, 0);
+assert.strictEqual(tie.openLines.length, 0);
+
+var beta = R.reconcile([
+  ["Data", "Total", "Nº Documento", "Emitente", "Tipo de Documento"],
+  ["2026-03-04", "99,90", "FR A/7", "508000002 - BETA LDA", "Fatura"],
+  ["2026-03-04", "99,90", "FR A/7", "508000002 - BETA LDA", "Fatura"]
+], [
+  ["Data", "Descrição", "Débito", "Crédito"],
+  ["06/03/2026", "COMPRAS C.DEB BETA LDA", "99,90", ""],
+  ["07/03/2026", "COMPRAS C.DEB BETA LDA", "99,90", ""]
+], { windowDays: 21 });
+assert.strictEqual(beta.duplicates.length, 1, "duplicate invoice rows");
+assert.strictEqual(beta.duplicates[0].length, 2);
+assert.strictEqual(beta.matched.length, 0, "duplicate rows are not auto-matched");
+assert.ok(beta.ambiguous.length >= 2, "the person can pick which line");
+assert.ok(beta.ambiguous.some(function (m) { return m.nameHit; }), "supplier name in the description counts");
 
 assert.strictEqual(R.detectKind(R.parseCsv(inv)), "invoices");
 assert.strictEqual(R.detectKind(R.parseCsv(bank)), "lines");

@@ -33,7 +33,13 @@
       colDays: "Dias",
       whyNif: "NIF",
       whyRef: "referência",
+      whyName: "nome",
       whyDate: "data",
+      ambiguous: "Ambíguo",
+      pick: "Usar este par",
+      duplicates: "Faturas repetidas",
+      dupNote: "A mesma fatura aparece mais do que uma vez. Escolha o par certo em baixo.",
+      unreadable: "Não foi possível ler movimentos neste ficheiro. Use CSV, XLS ou XLSX com data e montante.",
       sheetM: "Correspondências",
       sheetI: "Faturas sem movimento",
       sheetL: "Movimentos sem fatura",
@@ -72,7 +78,13 @@
       colDays: "Days",
       whyNif: "NIF",
       whyRef: "reference",
+      whyName: "name",
       whyDate: "date",
+      ambiguous: "Ambiguous",
+      pick: "Use this pair",
+      duplicates: "Duplicate invoices",
+      dupNote: "The same invoice appears more than once. Pick the right pair below.",
+      unreadable: "No movements could be read in this file. Use a CSV, XLS or XLSX with a date and an amount.",
       sheetM: "Matches",
       sheetI: "Invoices open",
       sheetL: "Bank lines open",
@@ -111,7 +123,13 @@
       colDays: "Días",
       whyNif: "NIF",
       whyRef: "referencia",
+      whyName: "nombre",
       whyDate: "fecha",
+      ambiguous: "Ambiguo",
+      pick: "Usar este par",
+      duplicates: "Facturas repetidas",
+      dupNote: "La misma factura aparece más de una vez. Elija el par correcto abajo.",
+      unreadable: "No se pudieron leer movimientos en este fichero. Use CSV, XLS o XLSX con fecha e importe.",
       sheetM: "Coincidencias",
       sheetI: "Facturas pendientes",
       sheetL: "Movimientos pendientes",
@@ -150,7 +168,13 @@
       colDays: "Jours",
       whyNif: "NIF",
       whyRef: "référence",
+      whyName: "nom",
       whyDate: "date",
+      ambiguous: "Ambigu",
+      pick: "Utiliser cette paire",
+      duplicates: "Factures en double",
+      dupNote: "La même facture apparaît plus d’une fois. Choisissez la bonne paire ci-dessous.",
+      unreadable: "Aucun mouvement n’a pu être lu dans ce fichier. Utilisez un CSV, XLS ou XLSX avec une date et un montant.",
       sheetM: "Correspondances",
       sheetI: "Factures ouvertes",
       sheetL: "Mouvements ouverts",
@@ -189,7 +213,13 @@
       colDays: "Tage",
       whyNif: "NIF",
       whyRef: "Referenz",
+      whyName: "Name",
       whyDate: "Datum",
+      ambiguous: "Mehrdeutig",
+      pick: "Dieses Paar verwenden",
+      duplicates: "Doppelte Rechnungen",
+      dupNote: "Dieselbe Rechnung kommt mehr als einmal vor. Wählen Sie unten das richtige Paar.",
+      unreadable: "In dieser Datei waren keine Buchungen lesbar. Nutzen Sie CSV, XLS oder XLSX mit Datum und Betrag.",
       sheetM: "Treffer",
       sheetI: "Offene Rechnungen",
       sheetL: "Offene Buchungen",
@@ -205,7 +235,7 @@
   var root = document.getElementById("reconcile");
   if (!root || !window.NMReconcile) return;
 
-  var state = { result: null, invText: "", lineText: "" };
+  var state = { result: null, invRows: null, lineRows: null };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -213,16 +243,29 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function money(cents) {
-    var signed = (cents < 0 ? -1 : 1);
-    return new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }).format((Math.abs(cents) / 100) * (state && false ? 1 : signed));
+  function formatEUR(cents, withSign) {
+    var neg = withSign && cents < 0;
+    var abs = Math.abs(cents) / 100;
+    var bits = abs.toFixed(2).split(".");
+    var thou = lang === "fr" ? "\u202f" : (lang === "en" ? "," : ".");
+    var dec = lang === "en" ? "." : ",";
+    var grouped = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, thou);
+    var num = grouped + dec + bits[1];
+    if (lang === "en") return (neg ? "-" : "") + "€" + num;
+    return (neg ? "-" : "") + num + "\u00a0€";
+  }
+  function showDate(iso) {
+    if (!iso || iso.length < 10) return iso || "";
+    return iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
   }
   function why(m) {
     var bits = [];
     if (m.nifHit) bits.push(t.whyNif);
     if (m.refHit) bits.push(t.whyRef);
-    if (!m.nifHit && !m.refHit) bits.push(t.whyDate);
-    return (m.kind === "strong" ? t.strong : t.likely) + " · " + bits.join(", ");
+    if (m.nameHit) bits.push(t.whyName);
+    if (!bits.length) bits.push(t.whyDate);
+    var label = m.kind === "ambiguous" ? t.ambiguous : (m.kind === "strong" ? t.strong : t.likely);
+    return label + " · " + bits.join(", ");
   }
   function fill(msg) {
     var p = document.getElementById("rec-status");
@@ -273,14 +316,14 @@
   var fileI = document.createElement("input");
   fileI.id = "rec-inv";
   fileI.type = "file";
-  fileI.accept = ".csv,text/csv,text/plain";
+  fileI.accept = ".csv,.xls,.xlsx,text/csv,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
   var labL = el("label");
   labL.htmlFor = "rec-line";
   labL.textContent = t.lines;
   var fileL = document.createElement("input");
   fileL.id = "rec-line";
   fileL.type = "file";
-  fileL.accept = ".csv,text/csv,text/plain";
+  fileL.accept = ".csv,.xls,.xlsx,text/csv,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
   var row = el("div", "row");
   var winWrap = el("div");
   var labW = el("label");
@@ -328,38 +371,118 @@
   root.appendChild(tool);
 
   function readFile(file) {
+    var name = (file.name || "").toLowerCase();
+    var spreadsheet = /\.xlsx?$/.test(name) || /spreadsheet|ms-excel|sheet/.test(file.type || "");
+    if (spreadsheet) {
+      return file.arrayBuffer().then(function (buf) {
+        if (typeof XLSX === "undefined") throw new Error("xlsx");
+        var wb = XLSX.read(buf, { type: "array" });
+        var sheet = wb.Sheets[wb.SheetNames[0]];
+        if (!sheet) throw new Error("empty");
+        var rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: "" });
+        return rows.map(function (r) {
+          return (r || []).map(function (c) { return c == null ? "" : String(c); });
+        }).filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+      });
+    }
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onerror = function () { reject(new Error("read")); };
-      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onload = function () { resolve(NMReconcile.parseCsv(String(reader.result || ""))); };
       reader.readAsText(file);
     });
   }
 
+  function cards(caption, items) {
+    var box = el("div", "rec-cards");
+    box.appendChild(el("h3", "", caption));
+    if (!items.length) box.appendChild(el("p", "note", t.none));
+    items.forEach(function (item) { box.appendChild(item); });
+    return box;
+  }
+  function card(lines, button) {
+    var c = el("article", "rec-card");
+    lines.forEach(function (line) { c.appendChild(el("p", "", line)); });
+    if (button) c.appendChild(button);
+    return c;
+  }
+
   function paint(result) {
     state.result = result;
-    exportBtn.disabled = !result;
+    exportBtn.disabled = !result || !result.matched;
     out.innerHTML = "";
     if (!result) return;
     var summary = t.summary
       .replace("{m}", String(result.matched.length))
       .replace("{i}", String(result.openInvoices.length))
       .replace("{l}", String(result.openLines.length));
+    if (result.ambiguous && result.ambiguous.length) summary += " · " + result.ambiguous.length + " " + t.ambiguous.toLowerCase();
     out.appendChild(el("p", "lead", summary));
+    if (result.duplicates && result.duplicates.length) {
+      out.appendChild(el("p", "note", t.dupNote));
+      out.appendChild(table(t.duplicates, [t.colDate, t.colDoc, t.colName, t.colNif, t.colAmount], result.duplicates.reduce(function (acc, group) {
+        return acc.concat(group.map(function (inv) {
+          return [showDate(inv.date), inv.doc || "", inv.name || "", inv.nif || "", formatEUR(inv.abs, false)];
+        }));
+      }, [])));
+    }
+    if (result.ambiguous && result.ambiguous.length) {
+      var ambCards = [];
+      result.ambiguous.forEach(function (m) {
+        var btn = el("button", "btn", t.pick);
+        btn.type = "button";
+        btn.addEventListener("click", function () { confirmPair(m); });
+        ambCards.push(card([
+          why(m),
+          (m.invoice.doc || "") + " · " + formatEUR(m.invoice.abs, false),
+          showDate(m.line.date) + " · " + (m.line.description || "")
+        ], btn));
+      });
+      out.appendChild(cards(t.ambiguous, ambCards));
+      out.appendChild(table(t.ambiguous, [t.colKind, t.colDays, t.colDate, t.colDoc, t.colAmount, t.colDesc], result.ambiguous.map(function (m) {
+        return [why(m), m.days == null ? "" : String(m.days), showDate(m.line.date), m.invoice.doc || "", formatEUR(m.invoice.abs, false), m.line.description];
+      })));
+    }
     out.appendChild(table(t.matched, [t.colKind, t.colDays, t.colDate, t.colDoc, t.colNif, t.colAmount, t.colDesc], result.matched.map(function (m) {
-      return [why(m), m.days == null ? "" : String(m.days), m.line.date || "", m.invoice.doc || "", m.invoice.nif || "", money(m.invoice.dir === "out" ? -m.invoice.abs : m.invoice.abs), m.line.description];
+      return [why(m), m.days == null ? "" : String(m.days), showDate(m.line.date), m.invoice.doc || "", m.invoice.nif || "", formatEUR(m.invoice.abs, false), m.line.description];
+    })));
+    out.appendChild(cards(t.matched, result.matched.map(function (m) {
+      return card([why(m), (m.invoice.doc || "") + " · " + formatEUR(m.invoice.abs, false), showDate(m.line.date) + " · " + (m.line.description || "")]);
     })));
     out.appendChild(table(t.openInv, [t.colDate, t.colDoc, t.colName, t.colNif, t.colAmount], result.openInvoices.map(function (inv) {
-      return [inv.date || "", inv.doc || "", inv.name || "", inv.nif || "", money(inv.dir === "out" ? -inv.abs : inv.abs)];
+      return [showDate(inv.date), inv.doc || "", inv.name || "", inv.nif || "", formatEUR(inv.abs, false)];
+    })));
+    out.appendChild(cards(t.openInv, result.openInvoices.map(function (inv) {
+      return card([showDate(inv.date) + " · " + (inv.doc || ""), inv.name || "", formatEUR(inv.abs, false)]);
     })));
     out.appendChild(table(t.openLine, [t.colDate, t.colDesc, t.colAmount], result.openLines.map(function (line) {
-      return [line.date || "", line.description || "", money(line.cents)];
+      return [showDate(line.date), line.description || "", formatEUR(line.cents, true)];
+    })));
+    out.appendChild(cards(t.openLine, result.openLines.map(function (line) {
+      return card([showDate(line.date), line.description || "", formatEUR(line.cents, true)]);
     })));
   }
 
-  function go(invText, lineText) {
-    var invRows = NMReconcile.parseCsv(invText);
-    var lineRows = NMReconcile.parseCsv(lineText);
+  function confirmPair(pair) {
+    var result = state.result;
+    if (!result) return;
+    result.matched.push({
+      invoice: pair.invoice,
+      line: pair.line,
+      kind: (pair.nifHit || pair.refHit || pair.nameHit) ? "strong" : "likely",
+      days: pair.days,
+      nifHit: pair.nifHit,
+      refHit: pair.refHit,
+      nameHit: pair.nameHit,
+      score: pair.score
+    });
+    result.ambiguous = result.ambiguous.filter(function (m) {
+      return m.invoice.id !== pair.invoice.id && m.line.id !== pair.line.id;
+    });
+    paint(result);
+  }
+
+  function go(invRows, lineRows) {
     var invKind = NMReconcile.detectKind(invRows);
     var lineKind = NMReconcile.detectKind(lineRows);
     if (invKind === "lines" && lineKind === "invoices") {
@@ -368,8 +491,8 @@
       return;
     }
     var result = NMReconcile.reconcile(invRows, lineRows, { windowDays: Number(win.value) });
-    if (!result.invoices.length && !result.lines.length) {
-      fill(t.empty);
+    if (!result.invoices.length || !result.lines.length) {
+      fill(t.unreadable);
       paint(null);
       return;
     }
@@ -380,17 +503,17 @@
   fileI.addEventListener("change", function () {
     var f = fileI.files && fileI.files[0];
     if (!f) return;
-    readFile(f).then(function (text) { state.invText = text; }).catch(function () { fill(t.fail); });
+    readFile(f).then(function (rows) { state.invRows = rows; fill(""); }).catch(function () { state.invRows = null; fill(t.fail); });
   });
   fileL.addEventListener("change", function () {
     var f = fileL.files && fileL.files[0];
     if (!f) return;
-    readFile(f).then(function (text) { state.lineText = text; }).catch(function () { fill(t.fail); });
+    readFile(f).then(function (rows) { state.lineRows = rows; fill(""); }).catch(function () { state.lineRows = null; fill(t.unreadable); });
   });
   runBtn.addEventListener("click", function () {
-    if (!state.invText || !state.lineText) { fill(t.needBoth); return; }
-    try { go(state.invText, state.lineText); }
-    catch (err) { fill(t.fail); }
+    if (!state.invRows || !state.lineRows) { fill(t.needBoth); return; }
+    try { go(state.invRows, state.lineRows); }
+    catch (err) { fill(t.unreadable); }
   });
   sampleBtn.addEventListener("click", function () {
     fill(t.reading);
@@ -398,9 +521,9 @@
       fetch("/reconciliar/sample/faturas-exemplo.csv").then(function (r) { return r.text(); }),
       fetch("/reconciliar/sample/extrato-exemplo.csv").then(function (r) { return r.text(); })
     ]).then(function (pair) {
-      state.invText = pair[0];
-      state.lineText = pair[1];
-      go(state.invText, state.lineText);
+      state.invRows = NMReconcile.parseCsv(pair[0]);
+      state.lineRows = NMReconcile.parseCsv(pair[1]);
+      go(state.invRows, state.lineRows);
     }).catch(function () { fill(t.fail); });
   });
   exportBtn.addEventListener("click", function () {
@@ -416,10 +539,10 @@
       [t.openLine, result.openLines.length]
     ]);
     add(t.sheetM, [[t.colKind, t.colDays, t.colDate, t.colDoc, t.colNif, t.colAmount, t.colDesc]].concat(result.matched.map(function (m) {
-      return [why(m), m.days == null ? "" : m.days, m.line.date || "", m.invoice.doc || "", m.invoice.nif || "", (m.invoice.dir === "out" ? -m.invoice.abs : m.invoice.abs) / 100, m.line.description];
+      return [why(m), m.days == null ? "" : m.days, showDate(m.line.date), m.invoice.doc || "", m.invoice.nif || "", m.invoice.abs / 100, m.line.description];
     })));
     add(t.sheetI, [[t.colDate, t.colDoc, t.colName, t.colNif, t.colAmount]].concat(result.openInvoices.map(function (inv) {
-      return [inv.date || "", inv.doc || "", inv.name || "", inv.nif || "", (inv.dir === "out" ? -inv.abs : inv.abs) / 100];
+      return [showDate(inv.date), inv.doc || "", inv.name || "", inv.nif || "", inv.abs / 100];
     })));
     add(t.sheetL, [[t.colDate, t.colDesc, t.colAmount]].concat(result.openLines.map(function (line) {
       return [line.date || "", line.description || "", line.cents / 100];

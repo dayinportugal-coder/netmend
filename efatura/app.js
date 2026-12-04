@@ -158,9 +158,9 @@
   };
   var t = Object.assign({}, STR[lang] || STR.en);
   var SHORT = {
-    es: { docs: "Documentos", total: "Total neto", iva: "IVA total", pending: "Pendientes", invalid: "NIF no válidos", yes: "Sí", no: "No", preview: "Facturas", sectors: "Por sector", colDate: "Fecha", colIssuer: "Emisor", colNif: "NIF", colType: "Tipo", colSector: "Sector", colStatus: "Estado", colTotal: "Total", colDocs: "Documentos", filesLabel: "Ficheros", sampleFail: "No se pudo cargar el ejemplo.", readFail: "No se pudo leer ese fichero.", noneParsed: "Ninguno de estos ficheros parece un CSV del e-fatura.", empty: "No quedan facturas después de quitar las anuladas.", nonePending: "No hay facturas pendientes en este fichero.", totalRow: "Total" },
-    fr: { docs: "Documents", total: "Total net", iva: "TVA totale", pending: "En attente", invalid: "NIF invalides", yes: "Oui", no: "Non", preview: "Factures", sectors: "Par secteur", colDate: "Date", colIssuer: "Émetteur", colNif: "NIF", colType: "Type", colSector: "Secteur", colStatus: "État", colTotal: "Total", colDocs: "Documents", filesLabel: "Fichiers", sampleFail: "L’exemple n’a pas pu être chargé.", readFail: "Impossible de lire ce fichier.", noneParsed: "Aucun de ces fichiers ne ressemble à un CSV e-fatura.", empty: "Il ne reste aucune facture après le retrait des documents annulés.", nonePending: "Aucune facture en attente dans ce fichier.", totalRow: "Total" },
-    de: { docs: "Belege", total: "Netto", iva: "MwSt. gesamt", pending: "Offen", invalid: "Ungültige NIF", yes: "Ja", no: "Nein", preview: "Rechnungen", sectors: "Nach Bereich", colDate: "Datum", colIssuer: "Aussteller", colNif: "NIF", colType: "Art", colSector: "Bereich", colStatus: "Status", colTotal: "Summe", colDocs: "Belege", filesLabel: "Dateien", sampleFail: "Das Beispiel konnte nicht geladen werden.", readFail: "Diese Datei konnte nicht gelesen werden.", noneParsed: "Keine dieser Dateien sieht nach einer e-fatura-CSV aus.", empty: "Nach dem Entfernen stornierter Belege bleibt keine Rechnung übrig.", nonePending: "Keine offenen Rechnungen in dieser Datei.", totalRow: "Summe" }
+    es: { docs: "Documentos", total: "Total neto", iva: "IVA total", pending: "Pendientes", invalid: "NIF no válidos", yes: "Sí", no: "No", rows: "filas", dupChip: "duplicados quitados", preview: "Facturas", sectors: "Por sector", colDate: "Fecha", colIssuer: "Emisor", colNif: "NIF", colType: "Tipo", colSector: "Sector", colStatus: "Estado", colTotal: "Total", colDocs: "Documentos", filesLabel: "Ficheros", sampleFail: "No se pudo cargar el ejemplo.", readFail: "No se pudo leer ese fichero.", noneParsed: "Ninguno de estos ficheros parece un CSV del e-fatura.", empty: "No quedan facturas después de quitar las anuladas.", nonePending: "No hay facturas pendientes en este fichero.", totalRow: "Total" },
+    fr: { docs: "Documents", total: "Total net", iva: "TVA totale", pending: "En attente", invalid: "NIF invalides", yes: "Oui", no: "Non", rows: "lignes", dupChip: "doublons retirés", preview: "Factures", sectors: "Par secteur", colDate: "Date", colIssuer: "Émetteur", colNif: "NIF", colType: "Type", colSector: "Secteur", colStatus: "État", colTotal: "Total", colDocs: "Documents", filesLabel: "Fichiers", sampleFail: "L’exemple n’a pas pu être chargé.", readFail: "Impossible de lire ce fichier.", noneParsed: "Aucun de ces fichiers ne ressemble à un CSV e-fatura.", empty: "Il ne reste aucune facture après le retrait des documents annulés.", nonePending: "Aucune facture en attente dans ce fichier.", totalRow: "Total" },
+    de: { docs: "Belege", total: "Netto", iva: "MwSt. gesamt", pending: "Offen", invalid: "Ungültige NIF", yes: "Ja", no: "Nein", rows: "Zeilen", dupChip: "Duplikate entfernt", preview: "Rechnungen", sectors: "Nach Bereich", colDate: "Datum", colIssuer: "Aussteller", colNif: "NIF", colType: "Art", colSector: "Bereich", colStatus: "Status", colTotal: "Summe", colDocs: "Belege", filesLabel: "Dateien", sampleFail: "Das Beispiel konnte nicht geladen werden.", readFail: "Diese Datei konnte nicht gelesen werden.", noneParsed: "Keine dieser Dateien sieht nach einer e-fatura-CSV aus.", empty: "Nach dem Entfernen stornierter Belege bleibt keine Rechnung übrig.", nonePending: "Keine offenen Rechnungen in dieser Datei.", totalRow: "Summe" }
   };
   if (SHORT[lang]) Object.assign(t, SHORT[lang]);
 
@@ -522,7 +522,14 @@
 
   function money(cents) {
     if (cents == null || !isFinite(cents)) return "";
-    return new Intl.NumberFormat(lang === "pt" ? "pt-PT" : "en-IE", { style: "currency", currency: "EUR" }).format(cents / 100);
+    var neg = cents < 0;
+    var abs = Math.abs(cents) / 100;
+    var bits = abs.toFixed(2).split(".");
+    var thou = lang === "fr" ? "\u202f" : (lang === "en" ? "," : ".");
+    var dec = lang === "en" ? "." : ",";
+    var num = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, thou) + dec + bits[1];
+    if (lang === "en") return (neg ? "-" : "") + "€" + num;
+    return (neg ? "-" : "") + num + "\u00a0€";
   }
 
   function showDate(iso) {

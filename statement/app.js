@@ -1,9 +1,12 @@
 /* Netmend Statement → Excel. Heuristic parse is 100% local (pdf.js). Optional AI mode uses the user's Gemini key only. */
 (function () {
   var $ = NM.$;
-  function tr(en, pt) {
+  function tr(en, pt, es, fr, de) {
     var l = (document.documentElement.lang || "pt").toLowerCase();
     if (l.indexOf("pt") === 0) return pt;
+    if (l.indexOf("es") === 0) return es || en;
+    if (l.indexOf("fr") === 0) return fr || en;
+    if (l.indexOf("de") === 0) return de || en;
     return en;
   }
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
@@ -17,7 +20,10 @@
     unit: "statements",
     freeText: tr(
       "One statement a day, first page only, CSV or Excel export. Parsing stays in your browser.",
-      "Um extrato por dia, só a primeira página, exportação CSV ou Excel. A leitura fica no browser."
+      "Um extrato por dia, só a primeira página, exportação CSV ou Excel. A leitura fica no browser.",
+      "Un extracto al día, solo la primera página, CSV o Excel. La lectura se queda en el navegador.",
+      "Un relevé par jour, première page seulement, CSV ou Excel. La lecture reste dans le navigateur.",
+      "Ein Auszug am Tag, nur die erste Seite, CSV oder Excel. Das Lesen bleibt im Browser."
     ),
     proText: tr(
       "More pages, several files, and optional AI mode for messy layouts.",
@@ -113,12 +119,24 @@
     if (!state.results.length) { box.hidden = true; return; }
     box.hidden = false;
     var notes = state.results.map(function (r) {
-      var s = r.file + ": " + r.tx.length + " transaction" + (r.tx.length === 1 ? "" : "s") + " from " + r.readPages + " of " + r.numPages + " page" + (r.numPages === 1 ? "" : "s");
+      var s = r.file + ": " + tr(
+        r.tx.length + " transactions from " + r.readPages + " of " + r.numPages + " pages",
+        r.tx.length + " movimentos em " + r.readPages + " de " + r.numPages + " páginas",
+        r.tx.length + " movimientos en " + r.readPages + " de " + r.numPages + " páginas",
+        r.tx.length + " opérations sur " + r.readPages + " de " + r.numPages + " pages",
+        r.tx.length + " Buchungen auf " + r.readPages + " von " + r.numPages + " Seiten"
+      );
       if (r.truncated) s += " (free plan reads the first page only)";
       if (r.usedAi) s += " · AI mode";
       return s;
     });
-    stats.textContent = notes.join(" · ") + ". In heuristic mode the file never left this browser.";
+    stats.textContent = notes.join(" · ") + tr(
+      ". In the default mode the file never left this browser.",
+      ". No modo normal o ficheiro não saiu deste browser.",
+      ". En el modo normal el fichero no salió de este navegador.",
+      ". Dans le mode normal le fichier n’a pas quitté ce navigateur.",
+      ". Im normalen Modus hat die Datei diesen Browser nicht verlassen."
+    );
     var data = P.tableFrom(tx, { withFile: state.results.length > 1, withPage: true, dec: $("sep").value === ";" ? "," : "." });
     table.innerHTML = "";
     data.slice(0, 301).forEach(function (row, i) {
@@ -203,7 +221,14 @@
       }
       render();
     } catch (err) {
-      setStatus(tr("Could not read this PDF (" + ((err && err.message) || err) + "). If it is password-protected, open it and print to PDF first.", "Não foi possível ler este PDF (" + ((err && err.message) || err) + "). Se tiver palavra-passe, abra-o e imprima para PDF primeiro."), "bad");
+      var pdfErr = ((err && err.message) || err);
+      setStatus(tr(
+        "Could not read this PDF (" + pdfErr + "). If it is password-protected, open it and print to PDF first.",
+        "Não foi possível ler este PDF (" + pdfErr + "). Se tiver palavra-passe, abra-o e imprima para PDF primeiro.",
+        "No se pudo leer este PDF (" + pdfErr + "). Si tiene contraseña, ábralo e imprímalo a PDF primero.",
+        "Impossible de lire ce PDF (" + pdfErr + "). S’il a un mot de passe, ouvrez-le et imprimez-le en PDF d’abord.",
+        "Diese PDF konnte nicht gelesen werden (" + pdfErr + "). Wenn sie passwortgeschützt ist, öffnen Sie sie und drucken Sie sie zuerst als PDF."
+      ), "bad");
     } finally {
       state.busy = false;
       $("run").disabled = false;
