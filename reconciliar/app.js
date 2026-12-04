@@ -1,0 +1,429 @@
+/* Reconciliation UI. Files stay in this browser. */
+(function () {
+  "use strict";
+  var htmlLang = (document.documentElement.lang || "pt").toLowerCase();
+  var lang = htmlLang.indexOf("pt") === 0 ? "pt" : htmlLang.indexOf("es") === 0 ? "es" : htmlLang.indexOf("fr") === 0 ? "fr" : htmlLang.indexOf("de") === 0 ? "de" : "en";
+  var STR = {
+    pt: {
+      invoices: "Faturas (CSV do e-fatura ou folha semelhante)",
+      lines: "Extrato (CSV com data, descrição e montante)",
+      window: "Dias entre a fatura e o movimento",
+      windowHelp: "Um movimento conta se cair entre 3 dias antes da fatura e este número de dias depois.",
+      sample: "Experimentar com o exemplo",
+      run: "Reconciliar",
+      export: "Descarregar Excel",
+      reading: "A ler os ficheiros…",
+      needBoth: "Escolha o ficheiro das faturas e o ficheiro do extrato.",
+      swapped: "Esse ficheiro parece ser o outro tipo. Confirme qual é as faturas e qual é o extrato.",
+      empty: "Não encontrámos linhas com montante. Veja se a primeira linha tem os nomes das colunas.",
+      fail: "Não foi possível ler esse ficheiro.",
+      matched: "Correspondências",
+      openInv: "Faturas sem movimento",
+      openLine: "Movimentos sem fatura",
+      strong: "Forte",
+      likely: "Por valor e data",
+      summary: "{m} correspondências · {i} faturas por pagar · {l} movimentos por justificar",
+      colDate: "Data",
+      colName: "Emitente",
+      colDoc: "Documento",
+      colNif: "NIF",
+      colAmount: "Montante",
+      colDesc: "Descrição",
+      colKind: "Como bateu",
+      colDays: "Dias",
+      whyNif: "NIF",
+      whyRef: "referência",
+      whyDate: "data",
+      sheetM: "Correspondências",
+      sheetI: "Faturas sem movimento",
+      sheetL: "Movimentos sem fatura",
+      sheetS: "Resumo",
+      fileName: "reconciliacao-netmend.xlsx",
+      none: "Nenhuma linha.",
+      sampleNote: "O exemplo é fictício: os nomes dizem EXEMPLO e os NIF não são de empresas reais.",
+      privacy: "Nada é enviado. Pode desligar a internet depois de a página carregar."
+    },
+    en: {
+      invoices: "Invoices (e-fatura CSV or a similar sheet)",
+      lines: "Statement (CSV with date, description and amount)",
+      window: "Days between the invoice and the bank line",
+      windowHelp: "A line counts if it falls between 3 days before the invoice and this many days after.",
+      sample: "Try the example",
+      run: "Reconcile",
+      export: "Download Excel",
+      reading: "Reading the files…",
+      needBoth: "Choose the invoice file and the statement file.",
+      swapped: "That file looks like the other kind. Check which one is the invoices and which is the statement.",
+      empty: "No rows with an amount. Check that the first row has the column names.",
+      fail: "That file could not be read.",
+      matched: "Matches",
+      openInv: "Invoices with no bank line",
+      openLine: "Bank lines with no invoice",
+      strong: "Strong",
+      likely: "Amount and date",
+      summary: "{m} matches · {i} invoices still open · {l} bank lines still open",
+      colDate: "Date",
+      colName: "Issuer",
+      colDoc: "Document",
+      colNif: "NIF",
+      colAmount: "Amount",
+      colDesc: "Description",
+      colKind: "Why it matched",
+      colDays: "Days",
+      whyNif: "NIF",
+      whyRef: "reference",
+      whyDate: "date",
+      sheetM: "Matches",
+      sheetI: "Invoices open",
+      sheetL: "Bank lines open",
+      sheetS: "Summary",
+      fileName: "reconciliation-netmend.xlsx",
+      none: "No rows.",
+      sampleNote: "The example is fictional: the names say EXAMPLE and the tax numbers are not real companies.",
+      privacy: "Nothing is uploaded. You can disconnect after the page has loaded."
+    },
+    es: {
+      invoices: "Facturas (CSV del e-fatura o una hoja parecida)",
+      lines: "Extracto (CSV con fecha, descripción e importe)",
+      window: "Días entre la factura y el movimiento",
+      windowHelp: "Un movimiento cuenta si cae entre 3 días antes de la factura y este número de días después.",
+      sample: "Probar con el ejemplo",
+      run: "Conciliar",
+      export: "Descargar Excel",
+      reading: "Leyendo los ficheros…",
+      needBoth: "Elija el fichero de facturas y el fichero del extracto.",
+      swapped: "Ese fichero parece del otro tipo. Compruebe cuál son las facturas y cuál es el extracto.",
+      empty: "No hay filas con importe. Mire si la primera fila tiene los nombres de las columnas.",
+      fail: "No se pudo leer ese fichero.",
+      matched: "Coincidencias",
+      openInv: "Facturas sin movimiento",
+      openLine: "Movimientos sin factura",
+      strong: "Fuerte",
+      likely: "Por importe y fecha",
+      summary: "{m} coincidencias · {i} facturas pendientes · {l} movimientos pendientes",
+      colDate: "Fecha",
+      colName: "Emisor",
+      colDoc: "Documento",
+      colNif: "NIF",
+      colAmount: "Importe",
+      colDesc: "Descripción",
+      colKind: "Por qué coincide",
+      colDays: "Días",
+      whyNif: "NIF",
+      whyRef: "referencia",
+      whyDate: "fecha",
+      sheetM: "Coincidencias",
+      sheetI: "Facturas pendientes",
+      sheetL: "Movimientos pendientes",
+      sheetS: "Resumen",
+      fileName: "conciliacion-netmend.xlsx",
+      none: "Ninguna fila.",
+      sampleNote: "El ejemplo es ficticio: los nombres dicen EJEMPLO y los NIF no son de empresas reales.",
+      privacy: "No se envía nada. Puede desconectar internet después de cargar la página."
+    },
+    fr: {
+      invoices: "Factures (CSV e-fatura ou une feuille du même genre)",
+      lines: "Relevé (CSV avec date, libellé et montant)",
+      window: "Jours entre la facture et le mouvement",
+      windowHelp: "Un mouvement compte s'il tombe entre 3 jours avant la facture et ce nombre de jours après.",
+      sample: "Essayer l'exemple",
+      run: "Rapprocher",
+      export: "Télécharger Excel",
+      reading: "Lecture des fichiers…",
+      needBoth: "Choisissez le fichier des factures et le fichier du relevé.",
+      swapped: "Ce fichier ressemble à l'autre type. Vérifiez lequel contient les factures et lequel le relevé.",
+      empty: "Aucune ligne avec un montant. Vérifiez que la première ligne porte les noms des colonnes.",
+      fail: "Impossible de lire ce fichier.",
+      matched: "Correspondances",
+      openInv: "Factures sans mouvement",
+      openLine: "Mouvements sans facture",
+      strong: "Fort",
+      likely: "Par montant et date",
+      summary: "{m} correspondances · {i} factures ouvertes · {l} mouvements ouverts",
+      colDate: "Date",
+      colName: "Émetteur",
+      colDoc: "Document",
+      colNif: "NIF",
+      colAmount: "Montant",
+      colDesc: "Libellé",
+      colKind: "Pourquoi ça correspond",
+      colDays: "Jours",
+      whyNif: "NIF",
+      whyRef: "référence",
+      whyDate: "date",
+      sheetM: "Correspondances",
+      sheetI: "Factures ouvertes",
+      sheetL: "Mouvements ouverts",
+      sheetS: "Résumé",
+      fileName: "rapprochement-netmend.xlsx",
+      none: "Aucune ligne.",
+      sampleNote: "L'exemple est fictif : les noms disent EXEMPLE et les NIF ne sont pas ceux d'entreprises réelles.",
+      privacy: "Rien n'est envoyé. Vous pouvez couper internet une fois la page chargée."
+    },
+    de: {
+      invoices: "Rechnungen (e-fatura-CSV oder ein ähnliches Blatt)",
+      lines: "Kontoauszug (CSV mit Datum, Verwendungszweck und Betrag)",
+      window: "Tage zwischen Rechnung und Buchung",
+      windowHelp: "Eine Buchung zählt, wenn sie zwischen 3 Tagen vor der Rechnung und dieser Anzahl Tage danach liegt.",
+      sample: "Beispiel ausprobieren",
+      run: "Abgleichen",
+      export: "Excel herunterladen",
+      reading: "Dateien werden gelesen…",
+      needBoth: "Wählen Sie die Rechnungsdatei und die Kontoauszugsdatei.",
+      swapped: "Diese Datei sieht nach dem anderen Typ aus. Prüfen Sie, welche die Rechnungen sind und welche der Auszug.",
+      empty: "Keine Zeilen mit Betrag. Prüfen Sie, ob die erste Zeile die Spaltennamen enthält.",
+      fail: "Diese Datei konnte nicht gelesen werden.",
+      matched: "Treffer",
+      openInv: "Rechnungen ohne Buchung",
+      openLine: "Buchungen ohne Rechnung",
+      strong: "Stark",
+      likely: "Nach Betrag und Datum",
+      summary: "{m} Treffer · {i} offene Rechnungen · {l} offene Buchungen",
+      colDate: "Datum",
+      colName: "Aussteller",
+      colDoc: "Beleg",
+      colNif: "NIF",
+      colAmount: "Betrag",
+      colDesc: "Verwendungszweck",
+      colKind: "Warum es passt",
+      colDays: "Tage",
+      whyNif: "NIF",
+      whyRef: "Referenz",
+      whyDate: "Datum",
+      sheetM: "Treffer",
+      sheetI: "Offene Rechnungen",
+      sheetL: "Offene Buchungen",
+      sheetS: "Übersicht",
+      fileName: "abgleich-netmend.xlsx",
+      none: "Keine Zeilen.",
+      sampleNote: "Das Beispiel ist erfunden: die Namen sagen BEISPIEL und die NIF gehören keinen echten Firmen.",
+      privacy: "Es wird nichts hochgeladen. Nach dem Laden der Seite können Sie offline weiterarbeiten."
+    }
+  };
+  var t = STR[lang] || STR.en;
+  var locale = { pt: "pt-PT", en: "en-IE", es: "es-ES", fr: "fr-FR", de: "de-DE" }[lang] || "en-IE";
+  var root = document.getElementById("reconcile");
+  if (!root || !window.NMReconcile) return;
+
+  var state = { result: null, invText: "", lineText: "" };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function money(cents) {
+    var signed = (cents < 0 ? -1 : 1);
+    return new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }).format((Math.abs(cents) / 100) * (state && false ? 1 : signed));
+  }
+  function why(m) {
+    var bits = [];
+    if (m.nifHit) bits.push(t.whyNif);
+    if (m.refHit) bits.push(t.whyRef);
+    if (!m.nifHit && !m.refHit) bits.push(t.whyDate);
+    return (m.kind === "strong" ? t.strong : t.likely) + " · " + bits.join(", ");
+  }
+  function fill(msg) {
+    var p = document.getElementById("rec-status");
+    p.textContent = msg || "";
+  }
+  function table(caption, headers, rows) {
+    var wrap = el("div", "scroll");
+    var tableEl = document.createElement("table");
+    var cap = document.createElement("caption");
+    cap.textContent = caption;
+    tableEl.appendChild(cap);
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    headers.forEach(function (h) {
+      var th = document.createElement("th");
+      th.textContent = h;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    tableEl.appendChild(thead);
+    var tb = document.createElement("tbody");
+    if (!rows.length) {
+      var empty = document.createElement("tr");
+      var td = document.createElement("td");
+      td.colSpan = headers.length;
+      td.textContent = t.none;
+      empty.appendChild(td);
+      tb.appendChild(empty);
+    }
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      r.forEach(function (c) {
+        var td = document.createElement("td");
+        td.textContent = c == null ? "" : String(c);
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    tableEl.appendChild(tb);
+    wrap.appendChild(tableEl);
+    return wrap;
+  }
+
+  var tool = el("div", "tool");
+  var labI = el("label");
+  labI.htmlFor = "rec-inv";
+  labI.textContent = t.invoices;
+  var fileI = document.createElement("input");
+  fileI.id = "rec-inv";
+  fileI.type = "file";
+  fileI.accept = ".csv,text/csv,text/plain";
+  var labL = el("label");
+  labL.htmlFor = "rec-line";
+  labL.textContent = t.lines;
+  var fileL = document.createElement("input");
+  fileL.id = "rec-line";
+  fileL.type = "file";
+  fileL.accept = ".csv,text/csv,text/plain";
+  var row = el("div", "row");
+  var winWrap = el("div");
+  var labW = el("label");
+  labW.htmlFor = "rec-window";
+  labW.textContent = t.window;
+  var win = document.createElement("input");
+  win.id = "rec-window";
+  win.type = "number";
+  win.min = "0";
+  win.max = "120";
+  win.value = "21";
+  winWrap.appendChild(labW);
+  winWrap.appendChild(win);
+  row.appendChild(winWrap);
+  var actions = el("div", "actions");
+  var sampleBtn = el("button", "btn ghost", t.sample);
+  sampleBtn.type = "button";
+  sampleBtn.id = "rec-sample";
+  var runBtn = el("button", "btn", t.run);
+  runBtn.type = "button";
+  runBtn.id = "rec-run";
+  var exportBtn = el("button", "btn sec", t.export);
+  exportBtn.type = "button";
+  exportBtn.id = "rec-export";
+  exportBtn.disabled = true;
+  actions.appendChild(sampleBtn);
+  actions.appendChild(runBtn);
+  actions.appendChild(exportBtn);
+  var status = el("p", "note");
+  status.id = "rec-status";
+  var note = el("p", "note", t.windowHelp + " " + t.sampleNote);
+  var privacy = el("p", "note", t.privacy);
+  var out = el("div");
+  out.id = "rec-out";
+  tool.appendChild(labI);
+  tool.appendChild(fileI);
+  tool.appendChild(labL);
+  tool.appendChild(fileL);
+  tool.appendChild(row);
+  tool.appendChild(note);
+  tool.appendChild(actions);
+  tool.appendChild(status);
+  tool.appendChild(privacy);
+  tool.appendChild(out);
+  root.appendChild(tool);
+
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("read")); };
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.readAsText(file);
+    });
+  }
+
+  function paint(result) {
+    state.result = result;
+    exportBtn.disabled = !result;
+    out.innerHTML = "";
+    if (!result) return;
+    var summary = t.summary
+      .replace("{m}", String(result.matched.length))
+      .replace("{i}", String(result.openInvoices.length))
+      .replace("{l}", String(result.openLines.length));
+    out.appendChild(el("p", "lead", summary));
+    out.appendChild(table(t.matched, [t.colKind, t.colDays, t.colDate, t.colDoc, t.colNif, t.colAmount, t.colDesc], result.matched.map(function (m) {
+      return [why(m), m.days == null ? "" : String(m.days), m.line.date || "", m.invoice.doc || "", m.invoice.nif || "", money(m.invoice.dir === "out" ? -m.invoice.abs : m.invoice.abs), m.line.description];
+    })));
+    out.appendChild(table(t.openInv, [t.colDate, t.colDoc, t.colName, t.colNif, t.colAmount], result.openInvoices.map(function (inv) {
+      return [inv.date || "", inv.doc || "", inv.name || "", inv.nif || "", money(inv.dir === "out" ? -inv.abs : inv.abs)];
+    })));
+    out.appendChild(table(t.openLine, [t.colDate, t.colDesc, t.colAmount], result.openLines.map(function (line) {
+      return [line.date || "", line.description || "", money(line.cents)];
+    })));
+  }
+
+  function go(invText, lineText) {
+    var invRows = NMReconcile.parseCsv(invText);
+    var lineRows = NMReconcile.parseCsv(lineText);
+    var invKind = NMReconcile.detectKind(invRows);
+    var lineKind = NMReconcile.detectKind(lineRows);
+    if (invKind === "lines" && lineKind === "invoices") {
+      fill(t.swapped);
+      paint(null);
+      return;
+    }
+    var result = NMReconcile.reconcile(invRows, lineRows, { windowDays: Number(win.value) });
+    if (!result.invoices.length && !result.lines.length) {
+      fill(t.empty);
+      paint(null);
+      return;
+    }
+    fill("");
+    paint(result);
+  }
+
+  fileI.addEventListener("change", function () {
+    var f = fileI.files && fileI.files[0];
+    if (!f) return;
+    readFile(f).then(function (text) { state.invText = text; }).catch(function () { fill(t.fail); });
+  });
+  fileL.addEventListener("change", function () {
+    var f = fileL.files && fileL.files[0];
+    if (!f) return;
+    readFile(f).then(function (text) { state.lineText = text; }).catch(function () { fill(t.fail); });
+  });
+  runBtn.addEventListener("click", function () {
+    if (!state.invText || !state.lineText) { fill(t.needBoth); return; }
+    try { go(state.invText, state.lineText); }
+    catch (err) { fill(t.fail); }
+  });
+  sampleBtn.addEventListener("click", function () {
+    fill(t.reading);
+    Promise.all([
+      fetch("/reconciliar/sample/faturas-exemplo.csv").then(function (r) { return r.text(); }),
+      fetch("/reconciliar/sample/extrato-exemplo.csv").then(function (r) { return r.text(); })
+    ]).then(function (pair) {
+      state.invText = pair[0];
+      state.lineText = pair[1];
+      go(state.invText, state.lineText);
+    }).catch(function () { fill(t.fail); });
+  });
+  exportBtn.addEventListener("click", function () {
+    var result = state.result;
+    if (!result || typeof XLSX === "undefined") { fill(t.fail); return; }
+    var wb = XLSX.utils.book_new();
+    function add(name, aoa) {
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), name.slice(0, 31));
+    }
+    add(t.sheetS, [
+      [t.matched, result.matched.length],
+      [t.openInv, result.openInvoices.length],
+      [t.openLine, result.openLines.length]
+    ]);
+    add(t.sheetM, [[t.colKind, t.colDays, t.colDate, t.colDoc, t.colNif, t.colAmount, t.colDesc]].concat(result.matched.map(function (m) {
+      return [why(m), m.days == null ? "" : m.days, m.line.date || "", m.invoice.doc || "", m.invoice.nif || "", (m.invoice.dir === "out" ? -m.invoice.abs : m.invoice.abs) / 100, m.line.description];
+    })));
+    add(t.sheetI, [[t.colDate, t.colDoc, t.colName, t.colNif, t.colAmount]].concat(result.openInvoices.map(function (inv) {
+      return [inv.date || "", inv.doc || "", inv.name || "", inv.nif || "", (inv.dir === "out" ? -inv.abs : inv.abs) / 100];
+    })));
+    add(t.sheetL, [[t.colDate, t.colDesc, t.colAmount]].concat(result.openLines.map(function (line) {
+      return [line.date || "", line.description || "", line.cents / 100];
+    })));
+    XLSX.writeFile(wb, t.fileName);
+  });
+})();

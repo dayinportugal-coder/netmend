@@ -23,11 +23,17 @@
     var l = (document.documentElement.lang || "pt").toLowerCase();
     if (l.indexOf("en") === 0) return "en";
     if (l.indexOf("es") === 0) return "es";
+    if (l.indexOf("fr") === 0) return "fr";
+    if (l.indexOf("de") === 0) return "de";
     return "pt";
   }
-  function t(en, pt, es) {
+  function t(en, pt, es, fr, de) {
     var l = nmLang();
-    return l === "en" ? en : l === "es" ? (es || en) : pt;
+    if (l === "en") return en;
+    if (l === "es") return es || en;
+    if (l === "fr") return fr || en;
+    if (l === "de") return de || en;
+    return pt;
   }
 
   /* ---------- key ---------- */

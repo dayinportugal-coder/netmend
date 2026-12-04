@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontoauszug PDF zu Excel · Netmend</title>
+<meta name="description" content="Wandeln Sie einen PDF-Auszug im Browser in Excel um. Die Datei verlässt dieses Gerät nicht.">
+<link rel="canonical" href="https://netmend.app/de/statement/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/statement/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/statement/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/statement/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/statement/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/statement/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/statement/">
+<meta property="og:title" content="Kontoauszug PDF zu Excel · Netmend">
+<meta property="og:description" content="Wandeln Sie einen PDF-Auszug im Browser in Excel um. Die Datei verlässt dieses Gerät nicht.">
+<meta property="og:url" content="https://netmend.app/de/statement/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+
+</head>
+<body>
+<header><div class="wrap"><a href="/de/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Auszug PDF zu <span>Excel</span></h1><p>pdf.js liest den Text hier. Nichts geht an Netmend.</p></div></div><section><div class="wrap"><div class="tool" id="drop"><label for="file">PDF-Auszug</label><input id="file" type="file" accept="application/pdf"><p><button class="btn" type="button" id="run">Umwandeln</button></p><div class="row"><div><label for="fmt">Zahlenformat</label><select id="fmt"><option value="auto">Erkennen</option><option value="eu">Europäisch 1.234,56</option><option value="us">UK/USA</option></select></div><div><label for="sep">CSV für</label><select id="sep"><option value=";">Excel in Europa</option><option value=",">Sheets oder Excel UK/USA</option></select></div><div><label for="ai-mode">KI-Modus</label><div class="nm-inline"><input id="ai-mode" type="checkbox"><label for="ai-mode" style="margin:0;font-weight:400">Gemini</label></div><p class="note" id="ai-hint"></p></div></div><p id="nm-remain" class="note"></p><p id="status" class="note"></p><div id="out" hidden><p id="stats" class="note"></p><p><button class="btn" type="button" id="dl-xlsx" disabled>Excel herunterladen</button> <button class="btn ghost" type="button" id="dl-csv" disabled>CSV herunterladen</button></p><div class="scroll"><table id="preview"></table></div><p class="note">Vergleichen Sie Anfangs- und Endsaldo mit dem Auszug.</p></div></div><div id="nm-key"></div><div id="nm-license" hidden></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Gemacht von Pedro Carvalho in Portugal · Keine Tracker und keine Werbung. Nur ein technisches Cookie, um die Sprache zu merken.</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="/assets/nm-products.js"></script><script src="/assets/nm-suite.js"></script><script src="/statement/parser.js"></script><script src="/statement/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

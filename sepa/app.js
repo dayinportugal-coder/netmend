@@ -12,7 +12,7 @@
   var BEN_STORE = "netmend.sepa.beneficiaries.v1";
   var BATCH_STORE = "netmend.sepa.lastbatch.v1";
   var htmlLang = (document.documentElement.lang || "pt-PT").toLowerCase();
-  var lang = htmlLang.indexOf("pt") === 0 ? "pt" : htmlLang.indexOf("es") === 0 ? "es" : "en";
+  var lang = htmlLang.indexOf("pt") === 0 ? "pt" : htmlLang.indexOf("es") === 0 ? "es" : htmlLang.indexOf("fr") === 0 ? "fr" : htmlLang.indexOf("de") === 0 ? "de" : "en";
 
   var EXAMPLE_DEBTOR = {
     name: "EMPRESA EXEMPLO LDA",
@@ -247,7 +247,7 @@
       }
     }
   };
-  var T = STR[lang];
+  var T = STR[lang] || STR.en;
 
   var SEPA = { AD: 1, AL: 1, AT: 1, BE: 1, BG: 1, CH: 1, CY: 1, CZ: 1, DE: 1, DK: 1, EE: 1, ES: 1, FI: 1, FR: 1, GB: 1, GG: 1, GI: 1, GR: 1, HR: 1, HU: 1, IE: 1, IM: 1, IS: 1, IT: 1, JE: 1, LI: 1, LT: 1, LU: 1, LV: 1, MC: 1, MD: 1, ME: 1, MK: 1, MT: 1, NL: 1, NO: 1, PL: 1, PT: 1, RO: 1, RS: 1, SE: 1, SI: 1, SK: 1, SM: 1, VA: 1 };
   var IBAN_LEN = { AD: 24, AE: 23, AL: 28, AT: 20, AZ: 28, BA: 20, BE: 16, BG: 22, BH: 22, BR: 29, BY: 28, CH: 21, CR: 22, CY: 28, CZ: 24, DE: 22, DK: 18, DO: 28, EE: 20, EG: 29, ES: 24, FI: 18, FO: 18, FR: 27, GB: 22, GE: 22, GG: 22, GI: 23, GL: 18, GR: 27, GT: 28, HR: 21, HU: 28, IE: 22, IL: 23, IM: 22, IQ: 23, IS: 26, IT: 27, JE: 22, JO: 30, KW: 30, KZ: 20, LB: 28, LC: 32, LI: 21, LT: 20, LU: 20, LV: 21, MC: 27, MD: 24, ME: 22, MK: 19, MR: 27, MT: 31, MU: 30, NL: 18, NO: 15, PK: 24, PL: 28, PS: 29, PT: 25, QA: 29, RO: 24, RS: 22, SA: 24, SC: 31, SE: 24, SI: 19, SK: 24, SM: 27, ST: 25, SV: 28, TL: 23, TN: 24, TR: 26, UA: 29, VA: 22, VG: 24, XK: 20 };

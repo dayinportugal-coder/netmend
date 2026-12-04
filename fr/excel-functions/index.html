@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traducteur de formules Excel · Netmend</title>
+<meta name="description" content="Traduisez une formule Excel entre six langues, séparateurs compris. Dans le navigateur.">
+<link rel="canonical" href="https://netmend.app/fr/excel-functions/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/excel-functions/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/excel-functions/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/excel-functions/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/excel-functions/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/excel-functions/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/excel-functions/">
+<meta property="og:title" content="Traducteur de formules Excel · Netmend">
+<meta property="og:description" content="Traduisez une formule Excel entre six langues, séparateurs compris. Dans le navigateur.">
+<meta property="og:url" content="https://netmend.app/fr/excel-functions/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+
+</head>
+<body>
+<header><div class="wrap"><a href="/fr/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Traducteur de <span>formules Excel</span></h1><p>Collez une formule. Nous changeons le nom de la fonction et les séparateurs.</p></div></div><section><div class="wrap"><div class="tool"><label for="f">Formule</label><textarea id="f" style="min-height:70px;font-family:monospace">=IFERROR(VLOOKUP(A2,Prices!A:C,3,FALSE),"x")</textarea><div class="row"><div><label for="from">De</label><select id="from"></select></div><div><label for="to">Vers</label><select id="to"></select></div></div><p><button class="btn ghost" id="swap" type="button">⇄ Échanger</button></p><label for="res">Résultat</label><textarea id="res" readonly style="min-height:70px;font-family:monospace"></textarea><p class="note" id="unk"></p><p><button class="btn" id="cp" type="button">Copier le résultat</button></p><p class="note">Les noms de feuilles ne sont pas traduits.</p></div><h2 style="margin-top:28px">Chercher </h2><input id="q" type="text" placeholder="Chercher : PROCV, SVERWEIS…" style="max-width:420px"><div class="scroll" style="margin-top:12px"><table><thead><tr><th>English</th><th>Português</th><th>Español</th><th>Français</th><th>Deutsch</th><th>Italiano</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Fait par Pedro Carvalho au Portugal · Pas de traceurs ni de publicité. Un seul cookie technique pour retenir la langue.</div></div></footer>
+<script src="/excel-functions/data.js"></script><script src="/excel-functions/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

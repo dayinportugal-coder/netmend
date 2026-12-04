@@ -3,9 +3,8 @@
   var $ = NM.$;
   function tr(en, pt) {
     var l = (document.documentElement.lang || "pt").toLowerCase();
-    if (l.indexOf("en") === 0) return en;
-    if (l.indexOf("es") === 0) return en;
-    return pt;
+    if (l.indexOf("pt") === 0) return pt;
+    return en;
   }
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
 
@@ -16,12 +15,14 @@
     tool: "statement",
     freeLimit: 1,
     unit: "statements",
-    freeText: (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0
-      ? "One statement a day, first page only, CSV or Excel export. Parsing stays in your browser."
-      : "Um extrato por dia, só a primeira página, exportação CSV ou Excel. A leitura fica no browser.",
-    proText: (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0
-      ? "Unlimited pages, batch files, and optional AI mode for messy layouts."
-      : "Páginas sem limite, vários ficheiros e modo de IA opcional para esquemas difíceis.",
+    freeText: tr(
+      "One statement a day, first page only, CSV or Excel export. Parsing stays in your browser.",
+      "Um extrato por dia, só a primeira página, exportação CSV ou Excel. A leitura fica no browser."
+    ),
+    proText: tr(
+      "More pages, several files, and optional AI mode for messy layouts.",
+      "Mais páginas, vários ficheiros e modo de IA opcional para esquemas difíceis."
+    ),
     onLicense: paintLimits
   });
 

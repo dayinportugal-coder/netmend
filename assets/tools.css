@@ -41,10 +41,10 @@ nav a.cta:hover{background:#e84c2b}
 #nm-lang-banner a{color:#fff;font-weight:650}
 #nm-lang-banner button{background:transparent;color:#9aa1ad;border:0;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
 @media(max-width:760px){
-  nav a:not(.cta):not([data-lang]){display:none}
+  body>header:not(.site-header) nav a:not(.cta):not([data-lang]){display:none}
   .lang-switch{display:inline-flex}
   body>header img{height:26px}
-  nav a.cta{margin-left:4px;padding:7px 10px}
+  body>header:not(.site-header) nav a.cta{margin-left:4px;padding:7px 10px}
 }
 
 /* hero (tool & SEO pages) */
@@ -209,3 +209,41 @@ footer{font-size:13px;color:var(--faint);padding:24px 0;border-top:1px solid var
 .nm-install-fixed{position:fixed;right:14px;bottom:14px;z-index:70;background:#131419}
 .nm-install:hover{background:#1b1d24}
 .nm-ios-hint{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;margin:0 auto;max-width:420px;background:#131419;color:#9aa1ad;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:8px 12px;font-size:13px;text-align:center}
+
+/* Category header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.site-header .head-bar{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.head-actions{display:flex;align-items:center;gap:8px}
+.nav-toggle{display:none;background:transparent;color:var(--text);border:1px solid var(--border-2);border-radius:8px;font:inherit;font-weight:650;font-size:14px;padding:6px 10px;cursor:pointer}
+.site-nav{display:block}
+.site-header .nav-row{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-height:0;padding-top:0;padding-bottom:8px;justify-content:flex-start}
+.cat{position:relative}
+.cat>button{background:transparent;border:0;color:var(--muted);font:inherit;font-weight:550;font-size:14.5px;padding:7px 10px;border-radius:8px;cursor:pointer}
+.cat>button:hover,.cat.open>button,.cat:focus-within>button{color:#fff;background:var(--surface-2)}
+.cat-panel{display:none;position:absolute;top:calc(100% - 2px);left:0;min-width:280px;background:#16181e;border:1px solid var(--border-2);border-radius:12px;padding:8px;z-index:80;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.cat.open .cat-panel,.cat:hover .cat-panel,.cat:focus-within .cat-panel{display:block}
+.cat-panel a{display:block;padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none;white-space:normal}
+.cat-panel a b{display:block;font-size:14.5px;color:#fff}
+.cat-panel a span{display:block;color:var(--muted);font-size:12.5px;font-weight:450;line-height:1.35}
+.cat-panel a:hover,.cat-panel a[aria-current="page"]{background:var(--surface-2)}
+.site-header .nav-row a.cta{margin-left:auto}
+.lang-menu{position:relative}
+.lang-menu summary{list-style:none;cursor:pointer;font-weight:750;font-size:12.5px;letter-spacing:.06em;padding:6px 8px;border-radius:8px;color:#fff}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary:hover{background:var(--surface-2)}
+.lang-list{position:absolute;right:0;top:calc(100% + 4px);background:#16181e;border:1px solid var(--border-2);border-radius:12px;padding:6px;min-width:180px;z-index:90;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.lang-list a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;font-weight:550}
+.lang-list a[aria-current="true"]{color:#fff;background:var(--surface-2)}
+.lang-list a:hover{background:var(--surface-2);color:#fff}
+.hub-cats{display:grid;gap:28px}
+.hub-cats h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650;margin:0 0 12px}
+@media(max-width:760px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{display:none;border-top:1px solid var(--border)}
+  .site-header.menu-open .site-nav{display:block}
+  .site-header .nav-row{flex-direction:column;align-items:stretch;padding-bottom:14px}
+  .site-header .nav-row a.cta{margin-left:0;text-align:center}
+  .cat>button{width:100%;text-align:left}
+  .cat-panel{position:static;display:block;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 0 8px 8px}
+  .cat:hover .cat-panel{display:block}
+}
