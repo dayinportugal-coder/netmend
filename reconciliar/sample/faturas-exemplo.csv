@@ -1,0 +1,9 @@
+EXEMPLO FICTICIO - dados inventados para demonstracao. NIF ficticios. Nao e uma exportacao do Portal das Financas.
+Setor;Emitente;Tipo de Documento;Nº Documento;ATCUD;Data de Emissão;Total;Base Tributável;IVA;Situação
+Serviços;999999990 - EXEMPLO FORNECEDOR LDA;Fatura;FT A/100;EXEMPLO-100;2026-01-10;€ 86,40;70,24;16,16;Registada
+Serviços;999999981 - OFICINA AMOSTRA LDA;Fatura;FT B/12;EXEMPLO-12;2026-01-15;€ 250,00;203,25;46,75;Registada
+Restauração;999999972 - CAFE DEMONSTRACAO;Fatura;FS 44;EXEMPLO-44;2026-01-18;€ 32,50;26,42;6,08;Registada
+Serviços;999999963 - CONSULTORA EXEMPLO;Fatura;FT C/3;EXEMPLO-3;2026-01-20;€ 120,00;97,56;22,44;Registada
+Serviços;999999990 - EXEMPLO FORNECEDOR LDA;Nota de Crédito;NC 2026/2;EXEMPLO-2;2026-01-22;€ 10,00;8,13;1,87;Registada
+Comércio;999999945 - LOJA EXEMPLO;Fatura;FT E/1;EXEMPLO-1;2026-01-05;€ 15,00;12,20;2,80;Registada
+Serviços;999999954 - STUDIO SEM PAGAMENTO;Fatura;FT D/9;EXEMPLO-9;2026-02-01;€ 77,00;62,60;14,40;Registada

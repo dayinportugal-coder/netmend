@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conciliar facturas y extracto en el navegador · Netmend</title>
+<meta name="description" content="Cruce un CSV del e-fatura con las líneas de un extracto, por importe, fecha, NIF y referencia. Los ficheros nunca salen de este dispositivo.">
+<link rel="canonical" href="https://netmend.app/es/reconciliar/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/reconciliar/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/reconciliar/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/reconciliar/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/reconciliar/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/reconciliar/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/reconciliar/">
+<meta property="og:title" content="Conciliar facturas y extracto en el navegador · Netmend">
+<meta property="og:description" content="Cruce un CSV del e-fatura con las líneas de un extracto, por importe, fecha, NIF y referencia. Los ficheros nunca salen de este dispositivo.">
+<meta property="og:url" content="https://netmend.app/es/reconciliar/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+
+</head>
+<body>
+<header><div class="wrap"><a href="/es/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Facturas y extracto, <span>lado a lado</span></h1><p>La coincidencia fuerte usa el NIF o la referencia del documento. El nombre del proveedor, solo, queda como probable. La de importe y fecha queda marcada aparte.</p></div></div><section><div class="wrap"><div id="reconcile"></div><h2 style="margin-top:28px">FAQ</h2><details><summary>¿Qué cuenta como coincidencia?</summary><p>El importe tiene que ser igual al céntimo, en el mismo sentido (un abono casa con una entrada). La fecha del movimiento puede ir de 3 días antes de la factura hasta el plazo que elija. Si la descripción trae el NIF o el número, la fila queda como fuerte.</p></details><details><summary>¿Esto toca el banco o el e-fatura?</summary><p>No. La página solo lee los ficheros que elija y hace un Excel. No envía pagos ni cambia el portal.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Hecho por Pedro Carvalho en Portugal · Sin rastreadores ni publicidad. Solo una cookie técnica para recordar el idioma.</div></div></footer>
+<script src="/assets/vendor/xlsx.mini.min.js"></script><script src="/reconciliar/match.js"></script><script src="/reconciliar/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discuter avec un PDF : questions et numéro de page · Netmend</title>
+<meta name="description" content="Posez des questions à un PDF. Les réponses citent la page. La clé Gemini est la vôtre et le fichier ne passe pas par un serveur Netmend.">
+<link rel="canonical" href="https://netmend.app/fr/chat-pdf/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/chat-pdf/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/chat-pdf/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/chat-pdf/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/chat-pdf/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/chat-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/chat-pdf/">
+<meta property="og:title" content="Discuter avec un PDF : questions et numéro de page · Netmend">
+<meta property="og:description" content="Posez des questions à un PDF. Les réponses citent la page. La clé Gemini est la vôtre et le fichier ne passe pas par un serveur Netmend.">
+<meta property="og:url" content="https://netmend.app/fr/chat-pdf/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+</head>
+<body>
+<header><div class="wrap"><a href="/fr"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>Posez une question au PDF et <span>voyez le numéro de page</span></h1>
+<p>Déposez un contrat, un rapport ou un manuel et posez la question en langage clair. La réponse indique la page. Le fichier va de ce navigateur vers Google avec votre clé.</p>
+<div class="pills"><span>10 questions par jour · La réponse cite la page · Votre clé Gemini · Rien n’est gardé chez Netmend</span></div>
+<p style="margin-top:18px"><a class="btn" href="#app">Discuter avec un PDF</a></p>
+</div></div>
+<section class="alt" id="app"><div class="wrap">
+<h2>Discuter avec votre PDF</h2>
+<div id="nm-key"></div>
+<div class="tool" style="margin-top:18px">
+<label for="pdf">PDF. Le texte part de ce navigateur vers Google avec votre clé.</label>
+<input id="pdf" type="file" accept="application/pdf">
+<p class="note" id="files"></p>
+<div class="nm-actions" id="starters" hidden>
+<button class="btn ghost" type="button" data-q="Résume ce document en 5 puces.">Résumer</button>
+<button class="btn ghost" type="button" data-q="Liste chaque date, délai, montant et obligation, avec le numéro de page.">Dates, montants et obligations</button>
+<button class="btn ghost" type="button" data-q="Quels sont les risques ou ce que je dois surveiller dans ce document ?">Risques</button>
+<button class="btn ghost" type="button" data-q="Explique-moi ce document comme si le sujet m’était nouveau.">Expliquer simplement</button>
+</div>
+<div class="nm-chat" id="chat"></div>
+<div class="nm-inline" style="margin-top:12px"><input id="q" type="text" placeholder="Question sur le PDF"><button class="btn" type="button" id="ask">Demander</button></div>
+<p class="note" id="nm-remain"></p>
+<p class="note" id="status"></p>
+<p class="nm-actions"><button class="btn ghost" type="button" id="export">Exporter la conversation</button><button class="btn ghost" type="button" id="reset">Nouvelle conversation</button></p>
+</div></div></section>
+<section><div class="wrap"><h2>Utile pour</h2><div class="grid">
+<div class="card"><b>Contrats</b><p>« Quel est le préavis ? » avec la clause et la page.</p></div>
+<div class="card"><b>Rapports</b><p>Méthodes, résultats et limites en langage clair.</p></div>
+<div class="card"><b>Modes d’emploi</b><p>« Comment le réinitialiser ? » sans lire quatre-vingts pages.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Questions</h2><details><summary>Où va le PDF ?</summary><p>Du navigateur vers l’API Gemini de Google, avec votre clé, pour chaque question. Il n’y a pas de serveur Netmend et rien n’est conservé quand vous fermez l’onglet.</p></details><details><summary>Les PDF scannés fonctionnent-ils ?</summary><p>Oui, quand Gemini lit l’image de la page. Fichiers jusqu’à environ 19 Mo.</p></details><details><summary>Puis-je me fier à la réponse ?</summary><p>La réponse indique le numéro de page pour que vous vérifiiez. Pour une décision juridique ou médicale, confirmez avec un professionnel.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Fait par Pedro Carvalho au Portugal · Pas de traceurs ni de publicité. Un seul cookie technique pour retenir la langue.</div></div></footer>
+<script src="/assets/nm-products.js"></script><script src="/assets/nm-suite.js"></script><script src="/chat-pdf/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

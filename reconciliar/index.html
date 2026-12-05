@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reconciliar faturas e extrato no browser · Netmend</title>
+<meta name="description" content="Cruze um CSV do e-fatura com as linhas de um extrato, por montante, data, NIF e referência. Os ficheiros nunca saem deste dispositivo.">
+<link rel="canonical" href="https://netmend.app/reconciliar/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/reconciliar/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/reconciliar/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/reconciliar/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/reconciliar/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/reconciliar/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/reconciliar/">
+<meta property="og:title" content="Reconciliar faturas e extrato no browser · Netmend">
+<meta property="og:description" content="Cruze um CSV do e-fatura com as linhas de um extrato, por montante, data, NIF e referência. Os ficheiros nunca saem deste dispositivo.">
+<meta property="og:url" content="https://netmend.app/reconciliar/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+
+</head>
+<body>
+<header><div class="wrap"><a href="/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Faturas e extrato, <span>lado a lado</span></h1><p>A correspondência forte usa o NIF ou a referência do documento. O nome do fornecedor, sozinho, fica como provável. A correspondência só por valor e data fica assinalada à parte.</p></div></div><section><div class="wrap"><div id="reconcile"></div><h2 style="margin-top:28px">FAQ</h2><details><summary>O que conta como correspondência?</summary><p>O montante tem de ser igual ao cêntimo, no mesmo sentido (uma nota de crédito casa com uma entrada). A data do movimento pode ir de 3 dias antes da fatura até ao prazo que escolher. Se a descrição trouxer o NIF ou o número do documento, a linha fica marcada como forte.</p></details><details><summary>Isto mexe na conta ou no e-fatura?</summary><p>Não. A página só lê os ficheiros que escolher e faz um Excel. Não envia pagamentos nem altera o portal.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Feito por Pedro Carvalho em Portugal · Sem trackers nem publicidade. Só um cookie técnico para lembrar a língua.</div></div></footer>
+<script src="/assets/vendor/xlsx.mini.min.js"></script><script src="/reconciliar/match.js"></script><script src="/reconciliar/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>
