@@ -6,6 +6,11 @@
    Other pages show a dismissible banner instead of navigating away.
    Languages match dayinportugal.com hreflang: pt, en, es, fr, de. */
 (function () {
+  /* Same rule as tools.css, for pages that load this script without that sheet.
+     Netlify appends a fixed "Powered by Netlify" iframe; it stays in the flow. */
+  var badgeStyle = document.createElement("style");
+  badgeStyle.textContent = "#nl-badge-frame,#nl-hud-frame{position:static !important;display:block !important;margin:8px 16px 20px auto !important;right:auto !important;bottom:auto !important;z-index:auto !important;max-width:calc(100vw - 32px) !important}body:has(.nm-update) #nl-badge-frame,body:has(.nm-update) #nl-hud-frame,body:has(.nm-ios-hint:not([hidden])) #nl-badge-frame,body:has(.nm-ios-hint:not([hidden])) #nl-hud-frame,body:has(dialog[open]) #nl-badge-frame,body:has(dialog[open]) #nl-hud-frame{display:none !important}";
+  document.head.appendChild(badgeStyle);
   var COOKIE = "nf_lang";
   var LS = "nf_lang";
   var DISMISS = "nf_lang_banner_off";
