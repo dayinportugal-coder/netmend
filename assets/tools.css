@@ -206,9 +206,15 @@ footer{font-size:13px;color:var(--faint);padding:24px 0;border-top:1px solid var
 .nm-cert-prev{width:100%;max-width:720px;border:1px solid var(--border);border-radius:10px;background:#fff;margin-top:14px}
 @media print{body>header,.hero,.site-footer,.noprint,section:not(.printable){display:none!important}body{background:#fff;color:#000}body::before,body::after{display:none}.printable,.printable *{color:#000!important;background:#fff!important;border-color:#ccc!important}}
 .nm-install{background:transparent;color:var(--text);border:1px solid var(--border-2);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.nm-install-fixed{position:fixed;right:14px;bottom:14px;z-index:70;background:#131419}
+.nm-install-fixed{position:static;display:block;margin:16px auto 8px;background:#131419}
 .nm-install:hover{background:#1b1d24}
-.nm-ios-hint{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;margin:0 auto;max-width:420px;background:#131419;color:#9aa1ad;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:8px 12px;font-size:13px;text-align:center}
+.nm-ios-hint{position:fixed;left:14px;right:14px;bottom:12px;z-index:70;margin:0 auto;max-width:420px;background:#131419;color:#9aa1ad;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:8px 12px;font-size:13px;text-align:center}
+body:has(.nm-ios-hint:not([hidden])),body:has(.nm-update){padding-bottom:76px}
+/* Netlify injects a fixed "Powered by Netlify" iframe on the free plan.
+   Keep it in the page flow so it cannot cover buttons. Hide it while a
+   bottom banner or an open dialog is on screen. */
+#nl-badge-frame,#nl-hud-frame{position:static !important;display:block !important;margin:8px 16px 20px auto !important;right:auto !important;bottom:auto !important;z-index:auto !important;max-width:calc(100vw - 32px) !important}
+body:has(.nm-update) #nl-badge-frame,body:has(.nm-update) #nl-hud-frame,body:has(.nm-ios-hint:not([hidden])) #nl-badge-frame,body:has(.nm-ios-hint:not([hidden])) #nl-hud-frame,body:has(dialog[open]) #nl-badge-frame,body:has(dialog[open]) #nl-hud-frame{display:none !important}
 #rec-out .scroll{overflow:auto;-webkit-overflow-scrolling:touch}
 #rec-out .rec-cards{display:none}
 .rec-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#131419;margin:0 0 10px}
