@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mit einem PDF sprechen: Fragen und Seitenzahl · Netmend</title>
+<meta name="description" content="Stellen Sie Fragen an ein PDF. Die Antworten nennen die Seite. Der Gemini-Schlüssel gehört Ihnen, und die Datei geht nicht über einen Netmend-Server.">
+<link rel="canonical" href="https://netmend.app/de/chat-pdf/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/chat-pdf/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/chat-pdf/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/chat-pdf/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/chat-pdf/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/chat-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/chat-pdf/">
+<meta property="og:title" content="Mit einem PDF sprechen: Fragen und Seitenzahl · Netmend">
+<meta property="og:description" content="Stellen Sie Fragen an ein PDF. Die Antworten nennen die Seite. Der Gemini-Schlüssel gehört Ihnen, und die Datei geht nicht über einen Netmend-Server.">
+<meta property="og:url" content="https://netmend.app/de/chat-pdf/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+</head>
+<body>
+<header><div class="wrap"><a href="/de"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>Fragen Sie das PDF und <span>sehen Sie die Seitenzahl</span></h1>
+<p>Legen Sie einen Vertrag, einen Bericht oder ein Handbuch ab und fragen Sie in gewöhnlicher Sprache. Die Antwort nennt die Seite. Die Datei geht von diesem Browser mit Ihrem Schlüssel zu Google.</p>
+<div class="pills"><span>10 Fragen am Tag · Die Antwort nennt die Seite · Ihr Gemini-Schlüssel · Nichts bleibt bei Netmend</span></div>
+<p style="margin-top:18px"><a class="btn" href="#app">Mit einem PDF sprechen</a></p>
+</div></div>
+<section class="alt" id="app"><div class="wrap">
+<h2>Mit Ihrem PDF sprechen</h2>
+<div id="nm-key"></div>
+<div class="tool" style="margin-top:18px">
+<label for="pdf">PDF. Der Text geht von diesem Browser mit Ihrem Schlüssel zu Google.</label>
+<input id="pdf" type="file" accept="application/pdf">
+<p class="note" id="files"></p>
+<div class="nm-actions" id="starters" hidden>
+<button class="btn ghost" type="button" data-q="Fasse dieses Dokument in 5 Punkten zusammen.">Zusammenfassen</button>
+<button class="btn ghost" type="button" data-q="Liste jedes Datum, jede Frist, jeden Betrag und jede Pflicht, mit der Seitenzahl.">Daten, Beträge und Pflichten</button>
+<button class="btn ghost" type="button" data-q="Welche Risiken oder worauf muss ich in diesem Dokument achten?">Risiken</button>
+<button class="btn ghost" type="button" data-q="Erkläre mir dieses Dokument, als wäre das Thema neu für mich.">Einfach erklären</button>
+</div>
+<div class="nm-chat" id="chat"></div>
+<div class="nm-inline" style="margin-top:12px"><input id="q" type="text" placeholder="Frage zum PDF"><button class="btn" type="button" id="ask">Fragen</button></div>
+<p class="note" id="nm-remain"></p>
+<p class="note" id="status"></p>
+<p class="nm-actions"><button class="btn ghost" type="button" id="export">Gespräch exportieren</button><button class="btn ghost" type="button" id="reset">Neues Gespräch</button></p>
+</div></div></section>
+<section><div class="wrap"><h2>Dafür geeignet</h2><div class="grid">
+<div class="card"><b>Verträge</b><p>„Wie lang ist die Kündigungsfrist?“ mit der Klausel und der Seite.</p></div>
+<div class="card"><b>Berichte</b><p>Methoden, Ergebnisse und Grenzen in gewöhnlicher Sprache.</p></div>
+<div class="card"><b>Handbücher</b><p>„Wie setze ich es zurück?“ ohne achtzig Seiten zu lesen.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Fragen</h2><details><summary>Wohin geht das PDF?</summary><p>Vom Browser zur Gemini-API von Google, mit Ihrem Schlüssel, für jede Frage. Es gibt keinen Netmend-Server, und beim Schließen des Tabs bleibt nichts gespeichert.</p></details><details><summary>Funktionieren gescannte PDFs?</summary><p>Ja, wenn Gemini das Seitenbild liest. Dateien bis etwa 19 MB.</p></details><details><summary>Kann ich der Antwort vertrauen?</summary><p>Die Antwort nennt die Seitenzahl, damit Sie nachsehen. Bei rechtlichen oder medizinischen Entscheidungen fragen Sie eine Fachperson.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Gemacht von Pedro Carvalho in Portugal · Keine Tracker und keine Werbung. Nur ein technisches Cookie, um die Sprache zu merken.</div></div></footer>
+<script src="/assets/nm-products.js"></script><script src="/assets/nm-suite.js"></script><script src="/chat-pdf/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

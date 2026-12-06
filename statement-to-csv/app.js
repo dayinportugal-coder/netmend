@@ -61,22 +61,29 @@ function build(){
   var mode=document.getElementById('mode').value,sep=document.getElementById('sep').value,dec=sep===';'?',':'.';
   var out=[];
   if(mode==='tx'){
-    out.push(['Date','Description','Amount','Balance']);
+    var heads={pt:['Data','Descrição','Montante','Saldo'],en:['Date','Description','Amount','Balance'],es:['Fecha','Descripción','Importe','Saldo'],fr:['Date','Libellé','Montant','Solde'],de:['Datum','Verwendungszweck','Betrag','Saldo']};
+    out.push(heads[nmLang()]||heads.en);
     RES.tx.forEach(function(t){out.push([t.date,t.description.trim(),numOut(t.amount,dec),numOut(t.balance,dec)])});
   }else{out.push(['Page','Cells…']);RES.rows.forEach(function(r){out.push([r.page].concat(r.cells))})}
   return {table:out,csv:'\ufeff'+out.map(function(r){return r.map(function(v){return csvEsc(v,sep)}).join(sep)}).join('\r\n')};
 }
+function nmLang(){var l=(document.documentElement.lang||'pt').toLowerCase();if(l.indexOf('en')===0)return 'en';if(l.indexOf('es')===0)return 'es';if(l.indexOf('fr')===0)return 'fr';if(l.indexOf('de')===0)return 'de';return 'pt'}
+function nmMsg(map){return map[nmLang()]||map.en}
 function render(){
   var b=build(),t=document.getElementById('preview');t.innerHTML='';
   b.table.slice(0,201).forEach(function(r,i){var tr=document.createElement('tr');r.forEach(function(v){var c=document.createElement(i?'td':'th');c.textContent=v;tr.appendChild(c)});t.appendChild(tr)});
-  document.getElementById('stats').textContent=(document.getElementById('mode').value==='tx'?RES.tx.length+' transactions found':RES.rows.length+' text rows')+' · '+RES.pages+' page(s). Nothing was uploaded.';
+  var tx=nmMsg({pt:RES.tx.length+' movimentos encontrados',en:RES.tx.length+' transactions found',es:RES.tx.length+' transacciones encontradas',fr:RES.tx.length+' opérations trouvées',de:RES.tx.length+' Buchungen gefunden'});
+  var rows=nmMsg({pt:RES.rows.length+' linhas de texto',en:RES.rows.length+' text rows',es:RES.rows.length+' filas de texto',fr:RES.rows.length+' lignes de texte',de:RES.rows.length+' Textzeilen'});
+  var pages=nmMsg({pt:' página(s). Nada foi enviado.',en:' page(s). Nothing was uploaded.',es:' página(s). No se envió nada.',fr:' page(s). Rien n’a été envoyé.',de:' Seite(n). Es wurde nichts hochgeladen.'});
+  document.getElementById('stats').textContent=(document.getElementById('mode').value==='tx'?tx:rows)+' · '+RES.pages+pages;
   document.getElementById('dl').disabled=false;document.getElementById('out').hidden=false;
 }
-async function handle(f){if(!f)return;var st=document.getElementById('stats');document.getElementById('out').hidden=false;st.textContent='Reading '+f.name+'…';
+async function handle(f){if(!f)return;var st=document.getElementById('stats');document.getElementById('out').hidden=false;var lang=nmLang();
+  st.textContent=nmMsg({pt:'A ler ',en:'Reading ',es:'Leyendo ',fr:'Lecture de ',de:'Lesen: '})+f.name+'…';
   try{RES.rows=await readPdf(f);RES.pages=RES.rows.length?RES.rows[RES.rows.length-1].page:0;RES.tx=toTransactions(RES.rows,document.getElementById('fmt').value);
-    if(!RES.rows.length){st.textContent='No text found. This PDF is probably a scan (an image). Send it to us and we convert it by hand: see below.';return}
+    if(!RES.rows.length){st.textContent=nmMsg({pt:'Não há texto. Este PDF é provavelmente uma digitalização (uma imagem).',en:'No text found. This PDF is probably a scan (an image).',es:'No hay texto. Este PDF es probablemente un escaneo (una imagen).',fr:'Pas de texte. Ce PDF est probablement un scan (une image).',de:'Kein Text. Dieses PDF ist wahrscheinlich ein Scan (ein Bild).'});return}
     if(!RES.tx.length)document.getElementById('mode').value='all';render();
-  }catch(err){st.textContent='Could not read this PDF ('+err.message+'). If it is password-protected, open it and "print to PDF" first.'}
+  }catch(err){st.textContent=nmMsg({pt:'Não foi possível ler este PDF (',en:'Could not read this PDF (',es:'No se pudo leer este PDF (',fr:'Impossible de lire ce PDF (',de:'Diese PDF konnte nicht gelesen werden ('})+err.message+nmMsg({pt:'). Se tiver palavra-passe, abra-o e use «imprimir para PDF» primeiro.',en:'). If it is password-protected, open it and "print to PDF" first.',es:'). Si tiene contraseña, ábralo e «imprima a PDF» primero.',fr:'). S’il a un mot de passe, ouvrez-le et «imprimez au format PDF» d’abord.',de:'). Wenn es passwortgeschützt ist, öffnen Sie es und drucken Sie es zuerst als PDF.'})}
 }
 document.getElementById('file').addEventListener('change',function(e){handle(e.target.files[0])});
 document.getElementById('demo').addEventListener('click',async function(){var src=this.getAttribute('data-src')||'../samples/demo-statement.pdf';var r=await fetch(src);var b=await r.blob();b.name='demo-statement.pdf';handle(b)});

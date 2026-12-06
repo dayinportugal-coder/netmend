@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel-Formel aus einem Satz · Netmend</title>
+<meta name="description" content="Beschreiben Sie, was die Zelle tun soll, und erhalten Sie die Formel für Excel, Google Sheets oder LibreOffice, mit Erklärung. Der Text geht mit Ihrem Schlüssel zu Google und nicht zu Netmend.">
+<link rel="canonical" href="https://netmend.app/de/formula/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/formula/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/formula/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/formula/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/formula/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/formula/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/formula/">
+<meta property="og:title" content="Excel-Formel aus einem Satz · Netmend">
+<meta property="og:description" content="Beschreiben Sie, was die Zelle tun soll, und erhalten Sie die Formel für Excel, Google Sheets oder LibreOffice, mit Erklärung. Der Text geht mit Ihrem Schlüssel zu Google und nicht zu Netmend.">
+<meta property="og:url" content="https://netmend.app/de/formula/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+</head>
+<body>
+<header><div class="wrap"><a href="/de"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>Sagen Sie es in einem Satz und <span>erhalten Sie die Formel</span></h1>
+<p>Schreiben Sie, was Sie wollen. Die Seite gibt eine Formel für Excel, Sheets oder LibreOffice zurück und erklärt sie Schritt für Schritt. Der Text geht nicht an Netmend.</p>
+<div class="pills"><span>5 Formeln am Tag · Excel, Sheets und LibreOffice · Komma oder Semikolon</span></div>
+<p style="margin-top:18px"><a class="btn" href="#app">Eine Formel schreiben</a></p>
+</div></div>
+<section class="alt" id="app"><div class="wrap">
+<h2>Die Formel holen</h2>
+<p class="lead">Nutzt Ihren kostenlosen Gemini-Schlüssel. Der Text geht von diesem Browser zu Google.</p>
+<div id="nm-key"></div>
+<div class="tool" style="margin-top:18px">
+<div class="nm-tabs"><button type="button" data-tab="write" class="on">Formel schreiben</button><button type="button" data-tab="explain">Formel erklären</button><button type="button" data-tab="fix">Formel korrigieren</button></div>
+<div class="nm-pane" data-pane="write"><label for="ask">Was soll die Formel tun?</label><textarea id="ask" placeholder="Zum Beispiel: Spalte C summieren, wenn A „Lissabon“ ist und das Datum in B im März 2026 liegt"></textarea>
+<p class="note"><button class="btn ghost" type="button" data-ex="Den Preis in Spalte B von Tabelle2 mit dem Code in A2 suchen; wenn er fehlt, "nicht gefunden" zeigen">Suche mit Ersatz</button> <button class="btn ghost" type="button" data-ex="Rechnungen in Spalte D zählen, die überfällig sind: Datum in C liegt vor heute und Status in E ist nicht "Bezahlt"">Überfällige zählen</button></p></div>
+<div class="nm-pane" data-pane="explain" hidden><label for="fx-explain">Formel zum Erklären</label><textarea id="fx-explain" placeholder='=IFERROR(INDEX(Sheet2!B:B,MATCH(A2,Sheet2!A:A,0)),"")'></textarea></div>
+<div class="nm-pane" data-pane="fix" hidden><label for="fx-fix">Formel, die nicht funktioniert</label><textarea id="fx-fix" placeholder="=VLOOKUP(A2,Sheet2!A:B,3,FALSE)"></textarea><label for="fx-err">Fehler oder falsches Ergebnis (optional)</label><input id="fx-err" type="text"></div>
+<label for="cols">Ihre Spalten (optional)</label><input id="cols" type="text">
+<div class="row">
+<div><label for="appsel">Programm</label><select id="appsel"><option>Excel (Microsoft 365)</option><option>Excel 2016/2019</option><option>Google Sheets</option><option>LibreOffice Calc</option></select></div>
+<div><label for="sep">Argumenttrennzeichen</label><select id="sep"><option value=",">,</option><option value=";">;</option></select></div>
+<div><label for="fnlang">Funktionsnamen</label><select id="fnlang"><option value="English">Englisch</option><option value="Portuguese (Portugal)">Portugiesisch (Portugal)</option><option value="Spanish">Spanisch</option><option value="French">Französisch</option><option value="German">Deutsch</option><option value="Italian">Italienisch</option></select></div>
+<div><label for="kind">Ergebnis</label><select id="kind"><option value="formula">Formel</option></select></div>
+</div>
+<p class="note" id="nm-remain"></p>
+<p><button class="btn" type="button" id="go">Formel holen</button></p>
+<p class="note" id="status"></p>
+<div id="out" hidden></div>
+<div id="hist-wrap" hidden><div id="hist"></div></div>
+</div></div></section>
+<section><div class="wrap"><h2>Dafür geeignet</h2><div class="grid">
+<div class="card"><b>Suchen, die nicht abbrechen</b><p>XVERWEIS, INDEX/VERGLEICH und FILTER, mit einem klaren Ersatz, für Ihre Spalten geschrieben.</p></div>
+<div class="card"><b>Europäische Mappen</b><p>Semikolon zwischen den Argumenten und Funktionsnamen auf Deutsch, Portugiesisch, Spanisch oder Französisch.</p></div>
+<div class="card"><b>#N/V, #WERT! und #BEZUG! korrigieren</b><p>Fügen Sie die Formel und den Fehler ein. Sie bekommen die korrigierte Fassung und den Grund in einem Satz.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Fragen</h2><details><summary>Ist das kostenlos?</summary><p>Ja. Fünf Formeln, Erklärungen oder Korrekturen am Tag in diesem Browser, mit Ihrem Gemini-Schlüssel.</p></details><details><summary>Wird die Mappe hochgeladen?</summary><p>Nein. Sie schreiben nur eine Beschreibung und, wenn Sie wollen, die Spaltennamen. Dieser Text geht mit Ihrem Schlüssel an Googles Gemini-API.</p></details><details><summary>Kann das Werkzeug irren?</summary><p>Manchmal. Jede Antwort hat eine Erklärung und ein kurzes Beispiel: prüfen Sie sie an ein paar Zeilen, bevor Sie die Spalte füllen.</p></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Gemacht von Pedro Carvalho in Portugal · Keine Tracker und keine Werbung. Nur ein technisches Cookie, um die Sprache zu merken.</div></div></footer>
+<script src="/assets/nm-products.js"></script><script src="/assets/nm-suite.js"></script><script src="/formula/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>

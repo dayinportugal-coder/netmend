@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e-fatura zu Excel · Netmend</title>
+<meta name="description" content="Führen Sie e-fatura-CSV in einem Blatt zusammen. Die Datei bleibt auf diesem Computer.">
+<link rel="canonical" href="https://netmend.app/de/efatura/">
+<link rel="alternate" hreflang="pt-PT" href="https://netmend.app/efatura/">
+<link rel="alternate" hreflang="en" href="https://netmend.app/en/efatura/">
+<link rel="alternate" hreflang="es" href="https://netmend.app/es/efatura/">
+<link rel="alternate" hreflang="fr" href="https://netmend.app/fr/efatura/">
+<link rel="alternate" hreflang="de" href="https://netmend.app/de/efatura/">
+<link rel="alternate" hreflang="x-default" href="https://netmend.app/efatura/">
+<meta property="og:title" content="e-fatura zu Excel · Netmend">
+<meta property="og:description" content="Führen Sie e-fatura-CSV in einem Blatt zusammen. Die Datei bleibt auf diesem Computer.">
+<meta property="og:url" content="https://netmend.app/de/efatura/">
+<meta property="og:image" content="https://netmend.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tools.css">
+<style>.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}.counter{border:1px solid var(--border);border-radius:10px;padding:12px;background:#131419}.counter b{display:block;color:#fff;font-size:22px}</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/de/"><img src="/assets/logo-light.svg" alt="Netmend" width="121" height="30"></a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>e-fatura zu <span>Excel</span></h1><p>Für den Export aus dem Portal das Finanças. Keine Steuerberatung.</p></div></div><section><div class="wrap"><div class="tool" id="drop"><label for="file">CSV oder ZIP aus e-fatura</label><p class="note">CSV mit Semikolon und Dezimalzahlen wie 1.234,56 ist richtig.</p><input id="file" type="file" accept=".csv,.zip,text/csv" multiple><p><button id="example" type="button" class="btn" data-sample="/efatura/sample/efatura-exemplo.zip">Beispiel versuchen</button></p><p class="note">Das Beispiel ist erfunden. <a href="/efatura/sample/efatura-exemplo.zip" download>Beispiel-ZIP herunterladen</a></p><ul class="files" id="file-list"></ul><p id="error" class="bad" role="alert" hidden></p><p id="limit-note" class="warn" hidden></p><p id="warn-note" class="warn" hidden></p><p><button id="download" type="button" class="btn" disabled>Excel herunterladen</button></p></div><h2>So exportieren Sie</h2><p class="lead">Öffnen Sie faturas.portaldasfinancas.gov.pt als Erwerber, dann Consultar faturas und Obter dados para Excel. Speichern Sie die CSV nicht zuerst aus Excel, bevor Sie sie hier ablegen.</p><div id="results" hidden><div class="counters"><div class="counter"><b id="c-docs">0</b><span id="c-docs-l"></span></div><div class="counter"><b id="c-total">0</b><span id="c-total-l"></span></div><div class="counter"><b id="c-iva">0</b><span id="c-iva-l"></span></div><div class="counter"><b id="c-pending">0</b><span id="c-pending-l"></span></div><div class="counter"><b id="c-invalid">0</b><span id="c-invalid-l"></span></div></div><p id="empty-note" class="note" hidden></p><div id="sector-wrap"><div class="scroll"><table><tbody id="sector-body"></tbody></table></div></div><div id="pending-wrap" hidden><div class="scroll"><table><tbody id="pending-body"></tbody></table></div></div><div class="scroll"><table><tbody id="preview-body"></tbody></table></div><p id="preview-note" class="note" hidden></p></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="f-bottom">© 2026 Netmend · Gemacht von Pedro Carvalho in Portugal · Keine Tracker und keine Werbung. Nur ein technisches Cookie, um die Sprache zu merken.</div></div></footer>
+<script src="/assets/vendor/jszip.min.js"></script><script src="/assets/vendor/xlsx.mini.min.js"></script><script src="/efatura/app.js"></script>
+<script src="/assets/lang.js"></script>
+</body>
+</html>
