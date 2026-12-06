@@ -12,7 +12,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://netmend.app"
-GUMROAD = "https://portugaldiary.gumroad.com/l/leutz"
+GUMROAD = "https://netmend.gumroad.com/l/leutz"
 # Imported below after this file can also be run as a script.
 PAGES: list[dict] = []
 

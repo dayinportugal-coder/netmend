@@ -2,7 +2,7 @@
 # Run from the repo root after regenerating pages: python3 _build/apply_layout.py
 import re,pathlib,sys
 root=pathlib.Path('.')
-GUM='https://portugaldiary.gumroad.com/l/leutz'
+GUM='https://netmend.gumroad.com/l/leutz'
 def footer(p,note):
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="f-grid">
